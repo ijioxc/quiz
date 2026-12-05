@@ -1,0 +1,14 @@
+{
+  "name": "study-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

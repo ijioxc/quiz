@@ -1,3 +1,11 @@
+# 刷題本
+
+用 Chrome 開啟 `index.html`。首頁分成期中題庫與期末習題室，原有題號網址採用 `play.html?exam=<科目>&q=<題號>`。
+
+- 期中考：`midterm.html`、`play.html` 和 `exams/`。
+- 期末考：`final/index.html`，由同一工作區的 `study-lab/` 建置。
+- 更新題庫索引或期末教學後，在此目錄用 Node.js 24 以上執行 `node build.mjs`。
+
 # 刷題本：新增科目
 
 每個科目只有兩個地方要動，版面和功能全部共用。

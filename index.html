@@ -1,47 +1,36 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>刷題本</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="quiz.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>刷題本</title>
+  <link rel="stylesheet" href="./quiz.css">
+  <link rel="stylesheet" href="./portal.css">
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="/">← 資料庫</a>
-  <header class="top">
-    <div class="brand"><small>Exam drills</small><h1>刷題本</h1></div>
+<main class="wrap portal">
+  <header class="portal-heading">
+    <h1>刷題本</h1>
+    <p class="lead">選擇你要準備的考試。</p>
   </header>
-  <p class="lead">這次要考哪一科？</p>
-  <div class="exams" id="exams"></div>
-  <p class="note">進度只存在這台裝置的瀏覽器。</p>
-</div>
-<script>
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function progress(id){
-  try{
-    const d=JSON.parse(localStorage.getItem('quiz:'+id));
-    if(!d||!d.rec)return null;
-    return{done:Object.values(d.rec).filter(r=>r.o).length,wrong:(d.wrong||[]).length};
-  }catch(e){return null}
-}
-fetch('exams.json').then(r=>r.json()).then(list=>{
-  document.getElementById('exams').innerHTML=list.map(x=>{
-    const href=x.url||('play.html?exam='+encodeURIComponent(x.id));
-    const p=x.url?null:progress(x.id);
-    const pct=p&&x.total?Math.round(p.done/x.total*100):0;
-    return`<a class="exam" href="${esc(href)}">
-      <span class="exam-sub">${esc(x.term)}</span>
-      <span class="exam-t">${esc(x.title)}</span>
-      <span class="exam-d">${esc(x.desc)}</span>
-      ${x.url?'':`<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
-      <span class="exam-p">${p?`做過 ${p.done} / ${x.total} 題${p.wrong?` · 錯題 ${p.wrong}`:''}`:`共 ${x.total} 題，還沒開始`}</span>`}
-    </a>`}).join('');
-}).catch(()=>{
-  document.getElementById('exams').innerHTML='<div class="card empty"><b>科目列表載入失敗</b>重新整理一次試試。</div>';
-});
-</script>
+  <nav class="portal-grid" aria-label="考試入口">
+    <a class="portal-card" href="./midterm.html">
+      <span class="portal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="m7.5 8 1 1 2-2m-3 8 1 1 2-2m3-6h3m-3 7h3"/></svg>
+      </span>
+      <h2>期中考</h2>
+      <p>原有六科題庫。依題號或隨機刷題，回看錯題與觀念。</p>
+      <span class="portal-action">進入期中題庫 <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="portal-card final-card" href="./final/index.html">
+      <span class="portal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M4 15h16m-5-11v16m-8-7 2 2m0-2-2 2m9-7 3 3m0-3-3 3"/></svg>
+      </span>
+      <h2>期末考</h2>
+      <p>自動控制、應用電子學、工程數學。互動做題、逐步提示與語音家教交接。</p>
+      <span class="portal-action">進入期末習題室 <span aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+</main>
 </body>
 </html>

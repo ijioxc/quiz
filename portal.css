@@ -1,0 +1,30 @@
+.portal { max-width: 940px; gap: 24px; }
+.portal-heading { padding: 23px 0 8px; }
+.portal-heading h1 { font-size: clamp(2.1rem, 8vw, 3.4rem); letter-spacing: -.055em; line-height: 1.15; }
+.portal-heading .lead { margin: 10px 0 0; color: var(--muted); }
+.portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.portal-card { min-width: 0; display: flex; flex-direction: column; align-items: start; gap: 11px; background: var(--card); padding: 22px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 16px; }
+.portal-card:hover { border-color: var(--accent); }
+.portal-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portal-card h2 { font-size: clamp(1.55rem, 4.5vw, 2.1rem); line-height: 1.28; }
+.portal-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+.portal-card .portal-mode { font-size: .8rem; font-weight: 750; color: var(--accent); }
+.portal-card .portal-action { display: inline-flex; gap: 16px; align-items: center; margin-top: auto; padding-top: 9px; color: var(--accent); font-weight: 750; font-size: .92rem; }
+.portal-card .portal-icon { display: grid; place-items: center; width: 46px; height: 46px; background: var(--accent-soft); color: var(--accent); border-radius: 12px; }
+.portal-icon svg { width: 25px; height: 25px; }
+.portal-card.final-card { background: #e7ede3; border-color: #b8c8bc; color: #182f2a; }
+.portal-card.final-card p { color: #3e564d; }
+.portal-card.final-card .portal-action, .portal-card.final-card .portal-mode { color: #21564a; }
+.portal-card.final-card .portal-icon { background: #d3e1d4; color: #21564a; }
+.portal-card.final-card:hover { border-color: #48766d; }
+@media (prefers-color-scheme: dark) {
+  .portal-card.final-card { background: #1e3028; border-color: #475f52; color: #e7f0e7; }
+  .portal-card.final-card p { color: #c0d0c5; }
+  .portal-card.final-card .portal-action, .portal-card.final-card .portal-mode { color: #b5dbc5; }
+  .portal-card.final-card .portal-icon { background: #304b3f; color: #dcebe1; }
+}
+@media (max-width: 550px) {
+  .portal-grid { grid-template-columns: minmax(0, 1fr); }
+  .portal-heading { padding-top: 8px; }
+  .portal-card { padding: 16px; }
+}
