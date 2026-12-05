@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #142044;
+  background: #eef3fc;
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 89% 5%, #dbd5fc, transparent 55%),
+    radial-gradient(ellipse at 10% 39%, #d2e7fd, transparent 65%),
+    #eef3fc;
+}
+h1, h2, p { margin: 0; }
+.portal { width: min(940px, calc(100% - 36px)); margin-inline: auto; padding-block: clamp(32px, 9vw, 100px) 36px; }
+.portal-heading { margin-bottom: 28px; }
+.portal-heading h1 { font-size: clamp(2.55rem, 8vw, 4.4rem); letter-spacing: -.055em; line-height: 1.15; }
+.portal-heading .lead { margin-top: 11px; color: #465579; }
+.portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.portal-card {
+  --tint: #eef3ff;
+  display: flex; min-width: 0; flex-direction: column; align-items: start; gap: 10px;
+  background: linear-gradient(155deg, #fffefef2, var(--tint));
+  padding: clamp(18px, 3vw, 29px);
+  color: inherit; text-decoration: none; border: 1px solid #fff; border-radius: 28px;
+  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -25px #3b528a6e;
+}
+.portal-card.final-card { --tint: #e6e2fd; }
+.portal-card:hover { border-color: #a9b9ed; box-shadow: inset 0 1px 0 #fff, 0 23px 42px -25px #3955a594; }
+.portal-card:focus-visible { outline: 2px solid #3456c2; outline-offset: 4px; }
+.portal-card h2 { font-size: clamp(1.5rem, 4.5vw, 2.05rem); line-height: 1.28; }
+.portal-card p { color: #435373; }
+.portal-action { display: inline-flex; gap: 12px; align-items: center; margin-top: auto; padding-top: 12px; color: #2348aa; font-weight: 750; }
+.portal-icon {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  background: #ffffffae; border: 1px solid #fff; color: #3457bd; border-radius: 15px;
+}
+.portal-icon svg { width: 25px; height: 25px; }
+@media (max-width: 560px) {
+  .portal-heading { margin-bottom: 18px; }
+  .portal-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .portal-card { border-radius: 21px; }
+}
