@@ -1,6 +1,13 @@
 // Generated from exams.json by build-catalog.mjs.
 window.quizCatalog = [
   {
+    "id": "engineering-math-final",
+    "title": "工程數學（二）",
+    "desc": "向量微分、向量積分與傅立葉級數",
+    "term": "期末考",
+    "total": 19
+  },
+  {
     "id": "autocontrol",
     "term": "第 1～4 章",
     "title": "自動控制",
