@@ -14,10 +14,11 @@
   <header class="top">
     <div class="brand"><small>刷題本</small><h1>期中考</h1></div>
   </header>
-  <p class="lead">這次要考哪一科？</p>
+  <p class="lead">選一科開始刷題。</p>
   <div class="exams" id="exams"></div>
   <p class="note">進度只存在這台裝置的瀏覽器。</p>
 </div>
+<script src="./catalog.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function progress(id){
@@ -27,7 +28,7 @@ function progress(id){
     return{done:Object.values(d.rec).filter(r=>r.o).length,wrong:(d.wrong||[]).length};
   }catch(e){return null}
 }
-fetch('exams.json').then(r=>r.json()).then(list=>{
+function renderCatalog(list){
   document.getElementById('exams').innerHTML=list.map(x=>{
     const href=x.url||('play.html?exam='+encodeURIComponent(x.id));
     const p=x.url?null:progress(x.id);
@@ -39,8 +40,11 @@ fetch('exams.json').then(r=>r.json()).then(list=>{
       ${x.url?'':`<span class="meter" aria-hidden="true"><i style="width:${pct}%"></i></span>
       <span class="exam-p">${p?`做過 ${p.done} / ${x.total} 題${p.wrong?` · 錯題 ${p.wrong}`:''}`:`共 ${x.total} 題，還沒開始`}</span>`}
     </a>`}).join('');
-}).catch(()=>{
-  document.getElementById('exams').innerHTML='<div class="card empty"><b>科目列表載入失敗</b>重新整理一次試試。</div>';
+}
+// Online: exams.json is the source. Opened from disk, fetch fails, so fall back to catalog.js.
+fetch('exams.json').then(r=>r.json()).then(renderCatalog).catch(()=>{
+  if(Array.isArray(window.quizCatalog)) renderCatalog(window.quizCatalog);
+  else document.getElementById('exams').innerHTML='<div class="card empty"><b>科目列表載入失敗</b>重新整理一次試試。</div>';
 });
 </script>
 </body>

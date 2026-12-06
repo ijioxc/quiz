@@ -18,6 +18,7 @@
 
 1. 新增 `exams/<id>.js`
 2. 在 `exams.json` 最前面加一筆，`total` 填題數
+3. 執行 `node build-catalog.mjs` 更新 `catalog.js`（從電腦直接開檔案時用的科目列表備份）
 
 - 題庫格式和聽力、附圖、計算大題的寫法，看 `README.md`，只讀這份就夠。
 - 不要整份讀 `exams/*.js`（最大 125 KB）。要參考時只讀開頭幾十行。
