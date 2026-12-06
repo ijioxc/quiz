@@ -1,6 +1,13 @@
 // Generated from exams.json by build-catalog.mjs.
 window.quizCatalog = [
   {
+    "id": "autocontrol-final",
+    "title": "自動控制",
+    "desc": "一、二階極點、負回授、Routh 穩定區間與穩態誤差",
+    "term": "期末考",
+    "total": 5
+  },
+  {
     "id": "autocontrol",
     "term": "第 1～4 章",
     "title": "自動控制",
