@@ -361,7 +361,7 @@ function boot(E){
 /* 依網址 ?exam=<id> 載入題庫 */
 (function(){
   const id=new URLSearchParams(location.search).get('exam')||'';
-  const fail=m=>{$('#card').innerHTML=`<div class="empty"><b>${m}</b><a href="./">回科目列表</a></div>`};
+  const fail=m=>{$('#card').innerHTML=`<div class="empty"><b>${m}</b><a href="./midterm.html">回期中科目</a></div>`};
   if(!/^[a-z0-9-]+$/.test(id))return fail('網址沒有指定科目');
   const s=document.createElement('script');
   s.src=`exams/${id}.js`;
