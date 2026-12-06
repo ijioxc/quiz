@@ -1,6 +1,13 @@
 // Generated from exams.json by build-catalog.mjs.
 window.quizCatalog = [
   {
+    "id": "electronics-final",
+    "title": "應用電子學",
+    "desc": "PNP 例 4、5 與變式、NPN 工作區、基極負載",
+    "term": "期末考",
+    "total": 6
+  },
+  {
     "id": "autocontrol",
     "term": "第 1～4 章",
     "title": "自動控制",
