@@ -1,7 +1,7 @@
 // Generated from exams.json by build-catalog.mjs.
 window.quizCatalog = [
   {
-    "url": "final/ladder/",
+    "url": "final/ladder/#ac4",
     "semester": "115-1",
     "exam": "final",
     "title": "自動控制",
@@ -45,7 +45,7 @@ window.quizCatalog = [
     "total": 5
   },
   {
-    "url": "final/ladder/",
+    "url": "final/ladder/#el5",
     "semester": "115-1",
     "exam": "final",
     "title": "應用電子學",
