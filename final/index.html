@@ -753,6 +753,8 @@ textarea::placeholder { color: #647471; opacity: 1; }
 .ve-lesson h2 { scroll-margin-top: 110px; }
 </style>
   <title>期末習題室</title>
+  <!-- 舊總覽頁由考試頁取代；帶 # 的各題網址照常打開 -->
+  <script>{const go=()=>{if(!location.hash||location.hash==='#home')location.replace('../index.html#115-1-final')};go();addEventListener('hashchange',go)}</script>
 </head>
 <body data-quiz-home="../index.html">
   <a class="skip" href="#main">跳到主要內容</a>

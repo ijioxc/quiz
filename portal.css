@@ -1,41 +1,123 @@
+/* 整個畫面只用冷色，唯一的暖色 --focus 留給「現在該看的地方」：首頁是最新的考試，考試頁是下一個知識點。 */
 :root {
   color-scheme: light;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  color: #142044;
-  background: #eef3fc;
-  line-height: 1.6;
+  --ground: #dbe6e1; --ink: #12302e; --mid: #3a5f59; --fibre: #98b2aa;
+  --learned: #1f625b; --panel: #f5f9f7; --focus: #ff8b3d;
+  font-family: "Chiron GoRound TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink); background: var(--ground); line-height: 1.6;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 89% 5%, #dbd5fc, transparent 55%),
-    radial-gradient(ellipse at 10% 39%, #d2e7fd, transparent 65%),
-    #eef3fc;
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#app { width: min(1240px, calc(100% - 48px)); margin-inline: auto; padding-block: 36px 48px; }
+.num { font-variant-numeric: tabular-nums; color: var(--mid); }
+.button { display: inline-block; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--learned); }
+.button.focus { background: var(--focus); color: var(--ink); font-weight: 700; }
+.button.focus:hover { background: #ffa264; }
+
+/* ── 首頁：時間線 ── */
+.home { position: relative; min-height: calc(100vh - 84px); display: flex; flex-direction: column; }
+.home h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.years { position: relative; display: grid; margin-top: clamp(48px, 15vh, 160px); }
+.year h2 { font-size: 1.375rem; font-weight: 500; line-height: 1.3; color: var(--mid); }
+.year.on h2 { font-size: 2.5rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.year { display: grid; grid-template-rows: 48px auto; align-items: end; }
+.terms { display: grid; grid-template-columns: 1fr 1fr; }
+.term p { color: var(--mid); font-size: .875rem; white-space: nowrap; }
+.dots { display: grid; grid-template-columns: 1fr 1fr; height: 92px; align-items: center; }
+.dot { position: relative; justify-self: start; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; text-decoration: none; }
+.dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ground); border: 2px solid var(--fibre); }
+a.dot { width: auto; height: auto; }
+a.dot::before { display: none; }
+a.dot span { padding: 11px 16px; border-radius: 999px; background: var(--learned); color: #fff; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+a.dot:hover span, a.dot.shown span { background: var(--ink); }
+a.dot.latest span { padding: 13px 26px; background: var(--focus); color: var(--ink); font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+a.dot.latest:hover span { background: #ffa264; }
+.branches { position: relative; margin-top: clamp(90px, 20vh, 210px); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px; min-height: 130px; align-items: start; }
+.branches a { justify-self: center; text-align: center; text-decoration: none; padding: 8px 12px; }
+.branches b { display: block; font-size: clamp(1.05rem, calc(3.6rem / var(--n) + .75rem), 1.9rem); font-weight: 700; line-height: 1.3; }
+.branches a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.note { margin-top: auto; padding-top: 32px; color: var(--mid); font-size: .875rem; }
+
+/* ── 考試頁 ── */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.bar a { padding-block: 8px; font-weight: 500; text-underline-offset: 5px; }
+.bar .push { margin-left: auto; }
+.exam h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+.subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.subjects.list { row-gap: 48px; margin-top: 36px; }
+.subject { scroll-margin-top: 16px; }
+.subject h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.subject .button { margin-top: 12px; }
+.subject .num { margin-left: 12px; }
+.subject .about { margin-top: 10px; color: var(--mid); font-size: .9375rem; }
+.heads { margin-top: 24px; }
+.map { display: block; width: 100%; margin-top: 20px; }
+.map text { font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: round; }
+.map .edge { fill: var(--fibre); }
+.map .edge.strong { fill: var(--learned); }
+.map .cross { fill: none; stroke: var(--fibre); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .1 8; }
+.map .node { cursor: pointer; outline: none; }
+.map .hit { fill: transparent; }
+.map .body { fill: var(--panel); stroke: var(--fibre); stroke-width: 2.5; }
+.map .fill { fill: var(--learned); }
+.map .next .body { fill: var(--focus); stroke: var(--focus); }
+.map .node:hover .body { stroke: var(--ink); }
+.map .ring { fill: none; stroke: none; }
+.map .picked .ring { stroke: var(--ink); stroke-width: 3; }
+.map .node:focus-visible .ring { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 5 4; }
+.map.picking .edge.lit { fill: var(--ink); }
+.map.picking .cross.lit { stroke: var(--ink); }
+.map .far text { fill: #7f9b94; }
+.map .far .body { stroke: #bccfc8; }
+.map .far .fill { fill: #8fb0a8; }
+.map .far.next .body { fill: #f3c6a3; stroke: #f3c6a3; }
+.map.picking .edge:not(.lit), .map.picking .cross:not(.lit) { opacity: .5; }
+.detail { position: sticky; bottom: 16px; z-index: 1; margin-top: 12px; padding: 20px 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; border-radius: 20px; background: var(--panel); }
+.detail h2 { font-size: 1.375rem; line-height: 1.35; }
+.detail .do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.detail h3 { font-size: .9375rem; font-weight: 500; color: var(--mid); }
+.detail li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 12px; align-items: baseline; }
+.detail li button { padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-color: var(--fibre); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
+.detail li button:hover { text-decoration-color: var(--ink); }
+.more { margin-top: 40px; }
+.more h3, .subjects.list h3 { font-size: .9375rem; font-weight: 500; color: var(--mid); }
+.more li a { display: block; padding: 7px 0; text-decoration: none; }
+.more li a b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--fibre); text-underline-offset: 5px; }
+.more li a:hover b { text-decoration-color: var(--ink); }
+.more small { display: block; color: var(--mid); font-size: .875rem; }
+
+@media (max-width: 860px) {
+  #app { width: calc(100% - 40px); padding-top: 24px; }
+  /* 直向時間線：一學年一列 */
+  .home { min-height: 0; }
+  .wires { display: none; }
+  .years { grid-template-columns: 1fr !important; margin-top: 24px; }
+  .year { grid-template-columns: 3.2em minmax(0, 1fr); grid-template-rows: auto; align-items: center; padding: 6px 0 6px 16px; border-left: 4px solid var(--fibre); }
+  .year.on { padding-block: 16px; border-left-color: var(--learned); }
+  .year h2, .year.on h2 { font-size: 1.125rem; }
+  .year.on .terms { grid-template-columns: 1fr; }
+  .year.on .term { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; }
+  .dots { height: 44px; }
+  .year.on .dots { height: 72px; }
+  .dot { margin-left: -16px; }
+  a.dot { margin-left: 0; }
+  a.dot.latest span { padding: 11px 20px; font-size: 1.0625rem; }
+  .branches { grid-template-columns: 1fr; gap: 0; margin-top: 24px; min-height: 0; }
+  .branches a { justify-self: stretch; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; text-align: left; }
+  .branches b { font-size: 1.25rem; }
+  .exam h1 { order: 1; flex-basis: 100%; font-size: 2rem; }
+  .bar .push { margin-left: 0; }
+  .subjects { grid-template-columns: 1fr; row-gap: 32px; }
+  .heads { row-gap: 24px; }
+  .detail { grid-template-columns: 1fr; padding: 16px 20px; position: static; }
+  /* 點了知識點才浮到畫面下緣，點空白處收回去 */
+  .map.picking + .detail { position: fixed; inset: auto 12px 12px; max-height: 44vh; overflow-y: auto; }
+  .map .cross:not(.lit) { display: none; }
+  .detail li { grid-template-columns: 1fr; padding-block: 3px; }
 }
-h1, h2, p { margin: 0; }
-.portal { width: min(1040px, calc(100% - 32px)); margin-inline: auto; padding-block: clamp(28px, 6vw, 64px) 36px; }
-.portal-heading h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); letter-spacing: -.055em; line-height: 1.15; }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.jump a { padding: 9px 16px; border-radius: 999px; background: #ffffffc4; border: 1px solid #fff; color: #2348aa; font-weight: 650; text-decoration: none; }
-.jump a:hover { border-color: #a9b9ed; }
-.exam-group { margin-top: 32px; scroll-margin-top: 16px; }
-.exam-group h2 { margin-bottom: 12px; font-size: 1.5rem; line-height: 1.3; }
-.portal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
-.portal-card {
-  min-width: 0; padding: 18px 20px 10px;
-  background: linear-gradient(155deg, #fffefef2, #eef3ff);
-  border: 1px solid #fff; border-radius: 22px;
-  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -25px #3b528a6e;
-}
-.portal-card h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.3; }
-.portal-card ul { margin: 0; padding: 0; list-style: none; }
-.portal-card li + li { border-top: 1px solid #d3ddf2; }
-.portal-card li a { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; padding: 10px 0; color: inherit; text-decoration: none; }
-.entry-name { color: #2348aa; font-weight: 700; }
-.portal-card li a:hover .entry-name { text-decoration: underline; text-underline-offset: 4px; }
-.entry-count { color: #435373; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.entry-desc { grid-column: 1 / -1; color: #435373; font-size: .875rem; }
-.portal-note { margin-top: 28px; color: #465579; font-size: .875rem; }
-a:focus-visible { outline: 2px solid #3456c2; outline-offset: 3px; }

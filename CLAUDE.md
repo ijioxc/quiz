@@ -8,13 +8,14 @@
 
 ```
 資料庫頂列的 .quizbtn（ijioxc.github.io 的 index.html）
-  → index.html：依 exams.json 按學期、考試、科目列出所有入口，顯示題數和進度
+  → index.html（portal.js、portal.css）：大一到大四的時間線，最新的考試是橘色
+  → index.html#115-1-final：考試頁。各科主要入口、知識點連結圖（knowledge.js）、其他練習
   → play.html?exam=<id>：刷題／錯題本／觀念總覽三個分頁，由 engine.js 繪製
 ```
 
 ## 新增科目
 
-照這三步，首頁卡片會自動出現：
+照這三步，時間線和考試頁會自動出現：
 
 1. 新增 `exams/<id>.js`
 2. 在 `exams.json` 最前面加一筆，填 `semester`（如 `115-2`）、`exam`（`midterm`／`final`）和 `total`；獨立頁面用 `url` 代替 `id`
@@ -22,14 +23,18 @@
 
 - 題庫格式和聽力、附圖、計算大題的寫法，看 `README.md`，只讀這份就夠。
 - 不要整份讀 `exams/*.js`（最大 125 KB）。要參考時只讀開頭幾十行。
-- 新增科目不要改 `index.html`、`play.html`、`engine.js`、`quiz.css`。
+- 新增科目不要改 `index.html`、`portal.js`、`play.html`、`engine.js`、`quiz.css`。
 - 科目 id 定了就不要改。進度存在瀏覽器的 `quiz:<id>`，改了會歸零。
 
 ## 版面
 
-- 維持現有樣式：方格底、題卡一次一題、藍色重點色。方格只是 `quiz.css` 裡的 CSS 背景，沒有圖檔，保留。
+- 首頁和考試頁：平面、冷色底，橘色只給「現在該看的地方」（最新的考試、下一個知識點），一個畫面不要出現第二種暖色用途。
+- 題庫頁維持現有樣式：方格底、題卡一次一題、藍色重點色。方格只是 `quiz.css` 裡的 CSS 背景，沒有圖檔，保留。
 - 不要新增裝飾。要改樣式時才讀 `quiz.css`。
 
 ## 期末複習階梯
+
+- 這是自動控制和應用電子學的主要學習頁，在 `exams.json` 裡要排在該科第一筆。新增題目時，把題號補進 `knowledge.js` 對應知識點的 `q`。
+- `final/index.html` 不帶 `#` 時會轉到考試頁，帶 `#` 的舊題目網址照常打開。
 
 - `final/ladder/` 為公開靜態頁（`index.html`、`style.css`、`app.js`），已移除密碼保護，直接開啟即可瀏覽。
