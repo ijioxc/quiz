@@ -3,7 +3,18 @@
 每個科目只有兩個地方要動，版面和功能全部共用。
 
 1. 新增 `exams/<科目id>.js`（id 只能用小寫英文、數字和 `-`，例如 `electronics-midterm`）。
-2. 在 `exams.json` 最前面加一筆，`id` 要一樣，`total` 填題數。
+2. 在 `exams.json` 最前面加一筆，`id` 要一樣，`total` 填題數，再執行 `node build-catalog.mjs`。
+
+`exams.json` 的欄位（首頁依這些欄位自動分類）：
+
+| 欄位 | 內容 |
+|---|---|
+| `semester` | 學期，例如 `115-1`。寫新的學期，首頁就會多一區 |
+| `exam` | `midterm`（期中考）或 `final`（期末考） |
+| `title` | 科目名稱。同一考試裡名稱相同的會放在同一張卡片 |
+| `label`、`desc` | 連結名稱和一句說明 |
+| `total` | 題數 |
+| `id` 或 `url` | 題庫檔用 `id`；獨立頁面（例如 `final/control.html`）改用 `url` |
 
 ## 題庫檔格式
 

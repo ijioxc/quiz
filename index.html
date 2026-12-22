@@ -10,30 +10,54 @@
 <main class="portal">
   <header class="portal-heading">
     <h1>刷題本</h1>
-    <p class="lead">選擇你要準備的考試。</p>
-    <a href="./final/control.html" style="display:inline-flex;align-items:center;margin:18px 12px 0 0;background:#173876;color:white;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:13px">自動控制　24 道自編題與互動圖解 →</a>
-    <a href="./final/practice.html" style="display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:#234bb4;color:white;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:13px">期末逐步解題　自動控制・應用電子學 →</a>
-    <a href="./final/ladder/" style="display:inline-flex;align-items:center;margin:18px 12px 0 0;background:#2438c9;color:white;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:13px">期末複習階梯（要密碼）→</a>
-    <p style="margin-top:8px;color:#465579">16 道自編練習，從列式、代入到驗算。</p>
+    <nav class="jump" id="jump" aria-label="學期與考試"></nav>
   </header>
-  <nav class="portal-grid" aria-label="考試入口">
-    <a class="portal-card" href="./midterm.html">
-      <span class="portal-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="m7.5 8 1 1 2-2m-3 8 1 1 2-2m3-6h3m-3 7h3"/></svg>
-      </span>
-      <h2>期中考</h2>
-      <p>依題號或隨機刷題，回看錯題與觀念。</p>
-      <span class="portal-action">進入期中題庫 <span aria-hidden="true">→</span></span>
-    </a>
-    <a class="portal-card final-card" href="./final/index.html">
-      <span class="portal-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M4 15h16m-5-11v16m-8-7 2 2m0-2-2 2m9-7 3 3m0-3-3 3"/></svg>
-      </span>
-      <h2>期末考</h2>
-      <p>自動控制、應用電子學、工程數學。看互動圖解，再練例題與同型題。</p>
-      <span class="portal-action">進入期末習題室 <span aria-hidden="true">→</span></span>
-    </a>
-  </nav>
+  <div id="entries"></div>
+  <p class="portal-note">進度只存在這台裝置的瀏覽器。</p>
 </main>
+<script src="./catalog.js"></script>
+<script>
+const EXAMS={final:'期末考',midterm:'期中考'}; // 同一學期內的顯示順序
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const unique=list=>[...new Set(list)];
+function progress(id){
+  try{
+    const d=JSON.parse(localStorage.getItem('quiz:'+id));
+    if(!d||!d.rec)return null;
+    return{done:Object.values(d.rec).filter(r=>r.o).length,wrong:(d.wrong||[]).length};
+  }catch(e){return null}
+}
+function entry(x){
+  const p=x.id&&progress(x.id);
+  const count=p?`${p.done} / ${x.total} 題${p.wrong?`，錯 ${p.wrong}`:''}`:x.total?`${x.total} 題`:'';
+  return`<li><a href="${esc(x.url||'play.html?exam='+encodeURIComponent(x.id))}">
+    <span class="entry-name">${esc(x.label)}</span>
+    <span class="entry-count">${count}</span>
+    <span class="entry-desc">${esc(x.desc)}</span>
+  </a></li>`;
+}
+function render(list){
+  const groups=unique(list.map(x=>x.semester)).sort().reverse().flatMap(semester=>
+    Object.keys(EXAMS).map(exam=>({
+      key:semester+'-'+exam,name:semester+' '+EXAMS[exam],
+      items:list.filter(x=>x.semester===semester&&x.exam===exam)
+    }))).filter(g=>g.items.length);
+  document.getElementById('jump').innerHTML=groups.map(g=>`<a href="#${esc(g.key)}">${esc(g.name)}</a>`).join('');
+  document.getElementById('entries').innerHTML=groups.map(g=>`<section class="exam-group" id="${esc(g.key)}">
+    <h2>${esc(g.name)}</h2>
+    <div class="portal-grid">${unique(g.items.map(x=>x.title)).map(title=>`<article class="portal-card">
+      <h3>${esc(title)}</h3>
+      <ul>${g.items.filter(x=>x.title===title).map(entry).join('')}</ul>
+    </article>`).join('')}</div>
+  </section>`).join('');
+  // 區塊是後來才畫出來的，網址帶 # 時要自己捲過去
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+// Online: exams.json is the source. Opened from disk, fetch fails, so fall back to catalog.js.
+fetch('exams.json').then(r=>r.json()).catch(()=>window.quizCatalog).then(list=>{
+  if(Array.isArray(list))render(list);
+  else document.getElementById('entries').textContent='科目列表載入失敗，重新整理一次試試。';
+});
+</script>
 </body>
 </html>
