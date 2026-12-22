@@ -157,7 +157,7 @@ function boot(E){
       h+=`<div class="listen">${canSpeak()?`<button class="btn" data-act="speak">${speaking?'停止':'朗讀對話'}</button>`:''}
       <details class="deep"${cur.done||!canSpeak()?' open':''}><summary>聽力原文</summary><div class="in script">${q.scriptTitle?`<b>${esc(q.scriptTitle)}</b>\n\n`:''}${esc(q.script)}</div></details></div>`;
     }
-    h+=`<p class="qtext">${esc(cur.text)}</p>${qImg(q)}`;
+    h+=`${cur.text?`<p class="qtext">${esc(cur.text)}</p>`:''}${qImg(q)}`;
     if(qRefs(q).length)h+=`<p class="refline">要查：${refBtns(q)}</p>`;
     if(cur.self){
       h+=`<div class="wk">${q.html}</div>`;
