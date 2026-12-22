@@ -34,4 +34,5 @@
 
 - `final/ladder/` 只給本人用，內容加密在 `content.js`，輸入密碼才會解開。repo 是公開的，明文、題目截圖和密碼都不要 commit，也不要寫進 PR 或 commit 訊息。
 - 更新內容：`LADDER_PASSWORD='…' node final/ladder/encrypt.mjs <repo 外的明文資料夾>`，不要手改 `content.js`。
+- 專屬連結是 `final/ladder/#k=<密碼>`，點開就能進。完整連結等於密碼，同樣不要寫進 repo、PR 或 commit。
 - 換密碼加 `--new-salt`。舊 commit 仍可用舊密碼解開。

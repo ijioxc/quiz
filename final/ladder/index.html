@@ -57,7 +57,18 @@ button{height:48px;padding:0 24px;font:inherit;font-weight:700;border:0;border-r
     if ($('keep').checked) try { await store('readwrite', s => s.put(key, L.salt)); } catch {}
     show(page);
   };
-  store('readonly', s => s.get(L.salt)).then(async key => key && show(await open(key))).catch(() => {});
+  // 專屬連結：網址結尾的 #k=密碼。# 後面的字不會傳給伺服器，讀到後就從網址列拿掉
+  const fromLink = () => {
+    const m = location.hash.match(/^#k=(.+)/);
+    if (!m) return false;
+    history.replaceState(null, '', location.pathname + location.search);
+    try { $('pw').value = decodeURIComponent(m[1]); } catch { $('pw').value = m[1]; }
+    $('gate').requestSubmit();
+    return true;
+  };
+  // 頁面已經開著時又貼上專屬連結
+  addEventListener('hashchange', e => { if (location.hash.startsWith('#k=')) { e.stopImmediatePropagation(); location.reload(); } });
+  if (!fromLink()) store('readonly', s => s.get(L.salt)).then(async key => key && show(await open(key))).catch(() => {});
 })();
 </script>
 </body>
