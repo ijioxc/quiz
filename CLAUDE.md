@@ -8,7 +8,7 @@
 
 ```
 資料庫頂列的 .quizbtn（ijioxc.github.io 的 index.html）
-  → index.html：依 exams.json 自動產生科目卡片，顯示題數和進度
+  → index.html：依 exams.json 按學期、考試、科目列出所有入口，顯示題數和進度
   → play.html?exam=<id>：刷題／錯題本／觀念總覽三個分頁，由 engine.js 繪製
 ```
 
@@ -17,7 +17,7 @@
 照這三步，首頁卡片會自動出現：
 
 1. 新增 `exams/<id>.js`
-2. 在 `exams.json` 最前面加一筆，`total` 填題數
+2. 在 `exams.json` 最前面加一筆，填 `semester`（如 `115-2`）、`exam`（`midterm`／`final`）和 `total`；獨立頁面用 `url` 代替 `id`
 3. 執行 `node build-catalog.mjs` 更新 `catalog.js`（從電腦直接開檔案時用的科目列表備份）
 
 - 題庫格式和聽力、附圖、計算大題的寫法，看 `README.md`，只讀這份就夠。
