@@ -6,7 +6,7 @@ window.quizCatalog = [
     "exam": "final",
     "title": "自動控制",
     "label": "複習階梯",
-    "desc": "CH4、CH5，由淺入深，附提示與公式。要密碼",
+    "desc": "CH4、CH5，由淺入深，附提示與公式",
     "total": 49
   },
   {
@@ -50,7 +50,7 @@ window.quizCatalog = [
     "exam": "final",
     "title": "應用電子學",
     "label": "複習階梯",
-    "desc": "CH5、6、7、14，由淺入深，附提示與公式。要密碼",
+    "desc": "CH5、6、7、14，由淺入深，附提示與公式",
     "total": 68
   },
   {
