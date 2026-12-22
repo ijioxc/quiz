@@ -6,70 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>期末複習階梯</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
-<style id="gate-css">
-:root{color-scheme:light}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#2438c9;color:#fff;font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:grid;place-items:center;padding:24px 16px}
-form{width:100%;max-width:420px}h1{font-size:40px;line-height:1.15;font-weight:900;margin:0 0 20px}
-label{display:block}input[type=password],input[type=text]{width:100%;height:48px;font:inherit;padding:0 12px;border:0;border-radius:6px;margin:6px 0 12px;color:#14183a;background:#fff}
-.c{display:flex;gap:10px;align-items:center;min-height:44px}.c input{width:20px;height:20px}
-button{height:48px;padding:0 24px;font:inherit;font-weight:700;border:0;border-radius:6px;background:#ffe873;color:#2b2500;cursor:pointer;margin-top:6px}button:disabled{opacity:.7}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}#msg{min-height:1.7em;margin:12px 0 0}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<form id="gate">
-  <h1>期末複習階梯</h1>
-  <label for="pw">密碼</label>
-  <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-  <label class="c"><input id="show" type="checkbox">顯示密碼</label>
-  <label class="c"><input id="keep" type="checkbox" checked>在這台裝置記住</label>
-  <button id="go">打開</button>
-  <p id="msg" role="status"></p>
-</form>
-<script src="./content.js"></script>
-<script>
-(() => {
-  const L = window.LADDER, $ = id => document.getElementById(id);
-  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  // 記住的是瀏覽器裡不可導出的鑰匙，不是密碼本身
-  const store = (mode, fn) => new Promise((ok, no) => {
-    const r = indexedDB.open('final-ladder', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('k');
-    r.onerror = () => no(r.error);
-    r.onsuccess = () => { const q = fn(r.result.transaction('k', mode).objectStore('k')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); };
-  });
-  const open = async key => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(L.iv) }, key, bytes(L.data))));
-  const show = p => {
-    $('gate-css').remove();
-    const css = document.createElement('style'); css.textContent = p.css; document.head.append(css);
-    document.body.innerHTML = p.body;
-    const js = document.createElement('script'); js.textContent = p.js; document.body.append(js);
-  };
-  const derive = async pw => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(L.salt), iterations: L.iter },
-    await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-
-  $('show').onchange = e => $('pw').type = e.target.checked ? 'text' : 'password';
-  $('gate').onsubmit = async e => {
-    e.preventDefault(); $('go').disabled = true; $('msg').textContent = '正在打開';
-    let key, page;
-    try { key = await derive($('pw').value.trim().toLowerCase().replace(/\s+/g, '-')); page = await open(key); }
-    catch { $('msg').textContent = '密碼不對，再試一次。'; $('go').disabled = false; $('pw').select(); return; }
-    if ($('keep').checked) try { await store('readwrite', s => s.put(key, L.salt)); } catch {}
-    show(page);
-  };
-  // 專屬連結：網址結尾的 #k=密碼。# 後面的字不會傳給伺服器，讀到後就從網址列拿掉
-  const fromLink = () => {
-    const m = location.hash.match(/^#k=(.+)/);
-    if (!m) return false;
-    history.replaceState(null, '', location.pathname + location.search);
-    try { $('pw').value = decodeURIComponent(m[1]); } catch { $('pw').value = m[1]; }
-    $('gate').requestSubmit();
-    return true;
-  };
-  // 頁面已經開著時又貼上專屬連結
-  addEventListener('hashchange', e => { if (location.hash.startsWith('#k=')) { e.stopImmediatePropagation(); location.reload(); } });
-  if (!fromLink()) store('readonly', s => s.get(L.salt)).then(async key => key && show(await open(key))).catch(() => {});
-})();
-</script>
+<header><a href="#home" id="brand">期末複習階梯</a><nav><a href="#home">總覽</a><a href="#review">待複習 <b id="rv">0</b></a><a href="#notes">考場筆記</a></nav></header>
+<main id="app"></main>
+<script src="./app.js"></script>
 </body>
 </html>
