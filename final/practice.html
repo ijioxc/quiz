@@ -1,0 +1,339 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>逐步解題｜期末習題室</title><style>
+*{box-sizing:border-box}body{--accent:#214eaf;--line:#d8e2f3;background:#f2f5fc;color:#142044;margin:0;font:16px/1.75 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:24px 20px}header,footer,.walk-tools,form{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:12px 0}h2{font-size:21px;margin:8px 0}p{margin:8px 0 16px}.layout{display:grid;grid-template-columns:226px minmax(0,1fr);gap:24px;margin-top:20px}article,form{background:white;border-radius:18px;padding:clamp(16px,3vw,30px);min-width:0;border:1px solid var(--line)}nav a{display:block;padding:6px 12px;border-radius:9px;margin:3px 0;font-size:15px}nav strong{display:block;margin:12px 0}nav a[aria-current],.primary{background:#234bb4;color:white}small,.muted{color:#506185;font-size:14px}button,input{font:inherit;color:inherit;padding:8px 12px;border:1px solid #c1d1ed;border-radius:10px;background:#f1f5ff;cursor:pointer}input{display:block;width:140px;background:white;max-width:100%;cursor:text}form{margin:16px 0;align-items:end}output,form h2{width:100%}output{color:#234bb4}input[aria-invalid=true]{border-color:#b44528}footer{justify-content:space-between}.derivation{min-width:0;overflow-wrap:anywhere}
+
+.derivation details{border-top:1px solid var(--line);padding:14px 0}
+.derivation summary{cursor:pointer;font-weight:650;color:var(--accent);line-height:1.65}
+.derivation p{margin:9px 0 0;line-height:1.8}
+.derivation pre,.equations{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1rem/1.9 ui-monospace,Menlo,monospace;background:#edf3ff;padding:12px 15px;border-left:3px solid #789ae3;margin-top:10px;font-variant-numeric:tabular-nums}
+.derivation pre{font-size:.85rem;white-space:pre;overflow:auto}
+.walk-tools,.direct{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.walk-tools .button,.direct .button{font-size:.89rem;min-height:38px;padding:7px 12px}
+.derivation details,#answers{scroll-margin-top:90px}
+.lesson-nav{flex-wrap:wrap}
+@media(max-width:600px){.equations{font-size:.91rem;padding:9px}.walk-tools{gap:4px}.walk-tools .button{padding:6px 9px}.derivation{max-width:100%}}
+
+@media(max-width:720px){main{padding:12px}.layout{display:block}nav{display:flex;gap:4px;overflow:auto;padding:4px 0 12px;white-space:nowrap;align-items:center}nav strong{margin:0}nav a{background:#e4ebfa}input{width:118px}.walk-tools{position:sticky;top:0;background:white;padding:6px 0}details{scroll-margin-top:70px}}[hidden]{display:none}
+</style><main><header><b>期末習題室　／　逐步解題</b><a href="./index.html">回原題庫 ↗</a></header>
+<details style="margin:14px 0"><summary style="cursor:pointer">複習章節與題目來源　·　正式考試範圍待確認</summary>12 月 22 日查閱兩科公告與測驗，未見正式範圍。以下按教材整理，均為自編練習。<br>自動控制　CH4 時域響應、CH5 穩定性與穩態誤差。<br>應用電子學　CH5 半導體、CH6 BJT、CH7 放大器、CH14 運算放大器。</details>
+<div class="layout"><nav><strong>自動控制</strong><a href="#pole-basics">先認識極點</a><a href="#feedback-basics">增益與負回授</a><a href="#damping">二階阻尼</a><a href="#routh">Routh 與穩態誤差</a><a href="#routh-variation">換係數重做</a><a href="#try-model">磁浮建模</a><a href="#try-p">P 控制</a><a href="#try-pd">PD 控制</a><a href="#try-pid">PID 控制</a><strong>應用電子學</strong><a href="#bjt">NPN 的偏壓與工作區</a><a href="#bjt-loading">比較基極負載</a><a href="#try-bias">直流偏壓</a><a href="#try-gain">小訊號模型</a><a href="#try-chain">六種排列</a><a href="#pnp">PNP 飽和</a><a href="#opamp">反相放大器</a></nav><div style="min-width:0"><section id="pole-basics" hidden><article><small>自動控制　·　自編同型題　 1 / 16</small><h1>極點是什麼？先看一個極點</h1><p>對一個標準一階系統，從分母找出極點，算出時間常數 τ（秒）。若分母改成 s−2，極點又會移到哪裡？</p><div class="equations">T(s) = 2/(s+2)</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　先把分母設成零</summary><div class="equations">s + 2 = 0
+s = 0 − 2 = −2</div><p>分子是常數 2，沒有因子可約掉。分母的根就是極點。</p></details><details open><summary>2　把常數項化成 1，讀出時間常數</summary><div class="equations">T(s) = (2 ÷ 2) / [(s + 2) ÷ 2]
+= 1 / (0.5s + 1)
+τ = 0.5 秒</div><p>對照 1/(τs + 1)。也可以從極點 −1/τ = −2 反推 τ。</p></details><details open><summary>3　用時間響應驗算正負號</summary><div class="equations">e^(−2 × 0.5) = e⁻¹ ≈ 0.368</div><p>過一個時間常數，自然響應剩約 36.8%。單位階躍輸出則達終值的 63.2%。</p></details><details open><summary>4　改成減號再算一次</summary><div class="equations">s − 2 = 0  ⇒  s = +2
+e^(2 × 0.5) = e ≈ 2.718</div><p>極點移到右半平面，自然響應隨時間增加，系統不穩定。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>原來的極點 <input inputmode="decimal" data-value="-2" autocomplete="off"></label><label>時間常數 τ s<input inputmode="decimal" data-value="0.5" autocomplete="off"></label><label>改動後的極點 <input inputmode="decimal" data-value="2" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#opamp">← 上一題</a><a href="#feedback-basics">下一題 →</a></footer></section><section id="feedback-basics" hidden><article><small>自動控制　·　自編同型題　 2 / 16</small><h1>增益 K 怎麼改變閉迴路極點？</h1><p>以下是一個負單位回授系統。求 K = 0.5 與 K = 3 時的閉迴路極點。</p><div class="equations">G(s) = K/(s−1)，T(s) = G(s)/(1+G(s))</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　從回授圖列式</summary><div class="equations">E = R − Y，Y = GE
+Y = G(R − Y) = GR − GY
+(1 + G)Y = GR</div><p>負回授先把輸出從輸入扣掉。把 −GY 移到左邊，就知道分母為何是 1 + G。</p></details><details open><summary>2　上下同乘 s − 1</summary><div class="equations">T = Y/R = [K/(s − 1)] / [1 + K/(s − 1)]
+= K / [(s − 1) + K]</div><p>分母的 1 乘上 s − 1 後要保留整項。</p></details><details open><summary>3　令閉迴路分母為零</summary><div class="equations">s − 1 + K = 0  ⇒  s = 1 − K
+K = 0.5  ⇒  s = 1 − 0.5 = +0.5
+K = 3  ⇒  s = 1 − 3 = −2</div><p>第一個極點在右半平面，第二個在左半平面。只有第二個系統漸近穩定。</p></details><details open><summary>4　檢查分界</summary><div class="equations">1 − K &lt; 0  ⇒  K &gt; 1</div><p>K = 1 時極點為 0，沒有衰減，所以等號要排除。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>K = 0.5 的閉迴路極點 <input inputmode="decimal" data-value="0.5" autocomplete="off"></label><label>K = 3 的閉迴路極點 <input inputmode="decimal" data-value="-2" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#pole-basics">← 上一題</a><a href="#damping">下一題 →</a></footer></section><section id="damping" hidden><article><small>自動控制　·　自編同型題　 3 / 16</small><h1>二階系統怎麼讀阻尼比？</h1><p>求自然角頻率、阻尼比和一對極點。若分母的 6s 改成 10s，判斷阻尼類型。</p><div class="equations">T(s) = 25/(s²+6s+25)</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　對照標準式的常數項</summary><div class="equations">s² + 2ζωₙs + ωₙ² = s² + 6s + 25
+ωₙ² = 25  ⇒  ωₙ = √25 = 5 rad/s</div><p>自然角頻率取正值。先找出它，才能從一次項分離出阻尼比。</p></details><details open><summary>2　比較 s 的係數</summary><div class="equations">2ζ × 5 = 6
+ζ = 6 ÷ 10 = 0.6</div><p>0 &lt; ζ &lt; 1，預期會有一對共軛複數極點。</p></details><details open><summary>3　配方求兩根</summary><div class="equations">s² + 6s + 25 = 0
+s² + 6s + 9 = −25 + 9
+(s + 3)² = −16
+s + 3 = ±4j  ⇒  s = −3 ± 4j</div><p>一次項係數的一半是 3，所以補 3²。j² = −1，故 √(−16) = 4j。</p></details><details open><summary>4　乘回去驗算</summary><div class="equations">(s + 3 − 4j)(s + 3 + 4j)
+= (s + 3)² + 16 = s² + 6s + 25</div><p>實部填 −3，虛部大小填正值 4。</p></details><details open><summary>5　改成 10s</summary><div class="equations">ζ = 10/(2 × 5) = 1
+s² + 10s + 25 = (s + 5)²</div><p>兩根都等於 −5，屬於臨界阻尼。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>自然角頻率 ωₙ rad/s<input inputmode="decimal" data-value="5" autocomplete="off"></label><label>阻尼比 ζ <input inputmode="decimal" data-value="0.6" autocomplete="off"></label><label>極點實部 <input inputmode="decimal" data-value="-3" autocomplete="off"></label><label>極點虛部大小 <input inputmode="decimal" data-value="4" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#feedback-basics">← 上一題</a><a href="#routh">下一題 →</a></footer></section><section id="routh" hidden><article><small>自動控制　·　自編同型題　 4 / 16</small><h1>哪個 K 範圍會穩定？</h1><p>在負單位回授下，哪個 K 範圍會穩定？再取 K = 8，分別求單位階躍與單位斜坡的穩態誤差。</p><div class="equations">G(s) = K / [s(s+2)(s+4)]</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　從閉迴路分母開始</summary><div class="equations">T = G/(1 + G)
+= K/[s(s + 2)(s + 4) + K]</div><p>上下同乘開迴路分母。判斷穩定性要看新的分母。以下固定用題目指定的 K，滑桿另作比較。</p></details><details open><summary>2　逐項乘開</summary><div class="equations">(s + 2)(s + 4) = s² + (2 + 4)s + 2 × 4
+P(s) = s(s² + 6s + 8) + K
+= s³ + 6s² + 8s + K</div><p>外面的 s 要乘進每一項。常數 K 最後才加上。</p></details><details open><summary>3　交錯填入 Routh 表</summary><div class="equations">s³　 1　　　　 8
+s²　 6　　　　 K
+s¹　 (48 − K)/6　 0
+s⁰　 K　　　　 0</div><p>前兩列分別放三次與一次、二次與常數的係數。沒有的項補零。</p></details><details open><summary>4　算出第三列第一格</summary><div class="equations">u = (6 × 8 − 1 × K)/6 = (48 − K)/6
+下一列 = (u × K − 6 × 0)/u = K</div><p>交叉相乘再相減，除以上一列第一格。u = 0 的情況另查端點。</p></details><details open><summary>5　讓第一欄全部為正</summary><div class="equations">(48 − K)/6 &gt; 0  ⇒  K &lt; 48
+K &gt; 0  ⇒  0 &lt; K &lt; 48
+K = 48 時，P(s) = (s + 6)(s² + 8)</div><p>K = 0 有原點根。上界有一對純虛根。兩端都不漸近穩定。</p></details><details open><summary>6　先檢查終值定理的條件</summary><div class="equations">0 &lt; 8 &lt; 48，P(0) = 8
+E = R − GE  ⇒  E = R/(1 + G)
+= R · s(s² + 6s + 8)/P(s)</div><p>指定增益在穩定區間內，下面分別將輸入代入，再計算 lim sE(s)。</p></details><details open><summary>7　單位階躍代入 R = 1/s</summary><div class="equations">sE = s × (1/s) × s(s² + 6s + 8)/P(s)
+當 s → 0，eₛₛ = 0 × 8/8 = 0</div><p>分子還剩一個 s，所以極限為零。</p></details><details open><summary>8　單位斜坡代入 R = 1/s²</summary><div class="equations">sE = s × (1/s²) × s(s² + 6s + 8)/P(s)
+當 s → 0，eₛₛ = 8/8 = 1</div><p>兩個 s 都約掉了。另用速度誤差常數 Kᵥ = lim sG = 1，可以驗算 1/Kᵥ = 1。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>K 下界 <input inputmode="decimal" data-value="0" autocomplete="off"></label><label>K 上界 <input inputmode="decimal" data-value="48" autocomplete="off"></label><label>K = 8 的階躍誤差 <input inputmode="decimal" data-value="0" autocomplete="off"></label><label>K = 8 的斜坡誤差 <input inputmode="decimal" data-value="1" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#damping">← 上一題</a><a href="#routh-variation">下一題 →</a></footer></section><section id="routh-variation" hidden><article><small>自動控制　·　自編同型題　 5 / 16</small><h1>改變開迴路極點</h1><p>在負單位回授下，哪個 K 範圍會穩定？再取 K = 15，分別求單位階躍與單位斜坡的穩態誤差。</p><div class="equations">G(s) = K / [s(s+3)(s+5)]</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　從閉迴路分母開始</summary><div class="equations">T = G/(1 + G)
+= K/[s(s + 3)(s + 5) + K]</div><p>上下同乘開迴路分母。判斷穩定性要看新的分母。以下固定用題目指定的 K，滑桿另作比較。</p></details><details open><summary>2　逐項乘開</summary><div class="equations">(s + 3)(s + 5) = s² + (3 + 5)s + 3 × 5
+P(s) = s(s² + 8s + 15) + K
+= s³ + 8s² + 15s + K</div><p>外面的 s 要乘進每一項。常數 K 最後才加上。</p></details><details open><summary>3　交錯填入 Routh 表</summary><div class="equations">s³　 1　　　　 15
+s²　 8　　　　 K
+s¹　 (120 − K)/8　 0
+s⁰　 K　　　　 0</div><p>前兩列分別放三次與一次、二次與常數的係數。沒有的項補零。</p></details><details open><summary>4　算出第三列第一格</summary><div class="equations">u = (8 × 15 − 1 × K)/8 = (120 − K)/8
+下一列 = (u × K − 8 × 0)/u = K</div><p>交叉相乘再相減，除以上一列第一格。u = 0 的情況另查端點。</p></details><details open><summary>5　讓第一欄全部為正</summary><div class="equations">(120 − K)/8 &gt; 0  ⇒  K &lt; 120
+K &gt; 0  ⇒  0 &lt; K &lt; 120
+K = 120 時，P(s) = (s + 8)(s² + 15)</div><p>K = 0 有原點根。上界有一對純虛根。兩端都不漸近穩定。</p></details><details open><summary>6　先檢查終值定理的條件</summary><div class="equations">0 &lt; 15 &lt; 120，P(0) = 15
+E = R − GE  ⇒  E = R/(1 + G)
+= R · s(s² + 8s + 15)/P(s)</div><p>指定增益在穩定區間內，下面分別將輸入代入，再計算 lim sE(s)。</p></details><details open><summary>7　單位階躍代入 R = 1/s</summary><div class="equations">sE = s × (1/s) × s(s² + 8s + 15)/P(s)
+當 s → 0，eₛₛ = 0 × 15/15 = 0</div><p>分子還剩一個 s，所以極限為零。</p></details><details open><summary>8　單位斜坡代入 R = 1/s²</summary><div class="equations">sE = s × (1/s²) × s(s² + 8s + 15)/P(s)
+當 s → 0，eₛₛ = 15/15 = 1</div><p>兩個 s 都約掉了。另用速度誤差常數 Kᵥ = lim sG = 1，可以驗算 1/Kᵥ = 1。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>K 下界 <input inputmode="decimal" data-value="0" autocomplete="off"></label><label>K 上界 <input inputmode="decimal" data-value="120" autocomplete="off"></label><label>K = 15 的階躍誤差 <input inputmode="decimal" data-value="0" autocomplete="off"></label><label>K = 15 的斜坡誤差 <input inputmode="decimal" data-value="1" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#routh">← 上一題</a><a href="#try-model">下一題 →</a></footer></section><section id="try-model" hidden><article><small>自動控制　·　自編同型題　 6 / 16</small><h1>磁浮系統如何從力平衡得到轉移函數？</h1><p>質量 1 kg、線圈 120 匝、重力加速度 9.8 m/s²。有效氣隙 6 mm，面積 4 cm × 5 cm。求靜態電流、線性化係數和電流到位移的轉移函數。</p><div class="equations">F = CI²/(D − z)²，C = N²μ₀A/2，μ₀ = 4π × 10⁻⁷ H/m</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　統一換成公尺</summary><div class="equations">D = 0.006 m，A = 0.04 × 0.05 = 0.002 m²
+C = 0.5 × 120² × 4π × 10⁻⁷ × 0.002
+≈ 1.8095574e-05</div><p>D 已經包含氣隙修正量。面積的兩條邊都要換算。</p></details><details open><summary>2　靜止時磁力等於重量</summary><div class="equations">CI₀²/D² = Mg = 9.8 N
+I₀ = D√(Mg/C)
+= 0.006√(9.8/1.80955737e-05) ≈ 4.415482 A</div><p>取正電流。把結果乘回 C、平方電流再除以 D²，應得到重量。</p></details><details open><summary>3　對位置和電流分別微分</summary><div class="equations">∂F/∂z = 2CI²/(D − z)³
+Kz = 2CI₀²/D³ = 2Mg/D
+= 19.6/0.006 ≈ 3266.66667 N/m
+∂F/∂I = 2CI/(D − z)²
+Ki = 2Mg/I₀ ≈ 4.438927 N/A</div><p>在 z = 0、I = I₀ 代入。對 z 微分時負二次方和內層的負號相消。Ki 是磁力對電流的斜率。</p></details><details open><summary>4　扣掉平衡項，再做拉氏轉換</summary><div class="equations">I = I₀ + i，F ≈ Mg + Kz·z + Ki·i
+M z″ = F − Mg = Kz·z + Ki·i
+(Ms² − Kz)Z = Ki·i(s)
+Z/i = (Ki/M)/(s² − Kz/M)
+≈ 4.438927/(s² − 3266.666667)</div><p>假設初始偏差為零。後面另給一組簡化模型練習控制器設計。</p></details>
+ 
+ <details><summary>MATLAB 驗算程式</summary><pre>M=1; g=9.8; D=0.006; N=120; A=0.002;
+C=N^2*4*pi*1e-7*A/2;
+I0=D*sqrt(M*g/C);
+Kz=2*M*g/D; Ki=2*M*g/I0;
+disp([I0 Kz Ki]); G=tf(Ki/M,[1 0 -Kz/M])</pre></details>
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>I₀ (A) <input inputmode="decimal" data-value="4.41548191353528" autocomplete="off"></label><label>Kz (N/m) <input inputmode="decimal" data-value="3266.666666666667" autocomplete="off"></label><label>Ki (N/A) <input inputmode="decimal" data-value="4.438926573318732" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#routh-variation">← 上一題</a><a href="#try-p">下一題 →</a></footer></section><section id="try-p" hidden><article><small>自動控制　·　自編同型題　 7 / 16</small><h1>只調比例增益，為什麼不能穩定磁浮？</h1><p>求閉迴路，再比較臨界增益的 0.8 倍與 1.2 倍。</p><div class="equations">G(s) = 5/(s² − 2500)，負單位回授，輸入 1 mm 階躍</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　先把回授分式通分</summary><div class="equations">L = Kp·b/(s² − a)
+T = L/(1 + L) = bKp/(s² − a + bKp)
+s² = a − bKp，分界 Kp = 2500/5 ≈ 500.000000</div><p>分母沒有 s 的一次項，調 Kp 只能改常數項，無法加入阻尼。</p></details><details open><summary>2　低於分界，根號內為正</summary><div class="equations">Kp = 0.8a/b ≈ 400.000000
+s² = a − 0.8a = 500
+s = ±22.360680
+z(t) = 4[cosh(22.3607t) − 1] mm</div><p>將 T 乘 1/s 做部分分式，得到 4[s/(s² − 0.2a) − 1/s]。正實根使輸出發散，超過氣隙後線性模型不再代表實物。</p></details><details open><summary>3　高於分界，根號內為負</summary><div class="equations">Kp = 1.2a/b ≈ 600.000000
+s² = −0.2a  ⇒  s = ±j22.360680
+z(t) = 6[1 − cos(22.3607t)] mm</div><p>1.2a/(0.2a) = 6。兩根在虛軸，振幅不衰減。等於分界時為雙重零根，也不漸近穩定。</p></details>
+ <figure style="margin:12px 0"><svg viewBox="0 0 480 200" role="img" aria-label="位移對時間的響應" style="width:100%"><path d="M48 10V165H467" stroke="#748198" fill="none"/><path d="M48 153.15504820972862 H467" stroke="#748198" stroke-dasharray="4 4"/><g fill="#495873" font-size="13"><text x="4" y="13">mm</text><text x="18" y="157.15504820972862">1</text><text x="36" y="185">0</text><text x="413" y="185">0.09 s</text><text x="60" y="15">峰值 11.231 mm</text></g><polyline fill="none" stroke="#234bb4" stroke-width="2.5" points="48.00,165.00 49.16,165.00 50.31,165.00 51.47,164.99 52.62,164.99 53.78,164.98 54.93,164.97 56.09,164.96 57.24,164.95 58.40,164.94 59.56,164.93 60.71,164.91 61.87,164.89 63.02,164.87 64.18,164.85 65.33,164.83 66.49,164.81 67.64,164.79 68.80,164.76 69.96,164.73 71.11,164.70 72.27,164.67 73.42,164.64 74.58,164.61 75.73,164.57 76.89,164.54 78.04,164.50 79.20,164.46 80.36,164.42 81.51,164.38 82.67,164.33 83.82,164.29 84.98,164.24 86.13,164.19 87.29,164.14 88.44,164.09 89.60,164.04 90.76,163.98 91.91,163.93 93.07,163.87 94.22,163.81 95.38,163.75 96.53,163.69 97.69,163.62 98.84,163.56 100.00,163.49 101.16,163.42 102.31,163.36 103.47,163.28 104.62,163.21 105.78,163.14 106.93,163.06 108.09,162.98 109.24,162.91 110.40,162.82 111.56,162.74 112.71,162.66 113.87,162.57 115.02,162.49 116.18,162.40 117.33,162.31 118.49,162.22 119.64,162.13 120.80,162.03 121.96,161.94 123.11,161.84 124.27,161.74 125.42,161.64 126.58,161.54 127.73,161.43 128.89,161.33 130.04,161.22 131.20,161.11 132.36,161.00 133.51,160.89 134.67,160.77 135.82,160.66 136.98,160.54 138.13,160.42 139.29,160.30 140.44,160.18 141.60,160.06 142.76,159.93 143.91,159.81 145.07,159.68 146.22,159.55 147.38,159.42 148.53,159.29 149.69,159.15 150.84,159.01 152.00,158.88 153.16,158.74 154.31,158.59 155.47,158.45 156.62,158.31 157.78,158.16 158.93,158.01 160.09,157.86 161.24,157.71 162.40,157.56 163.56,157.40 164.71,157.25 165.87,157.09 167.02,156.93 168.18,156.76 169.33,156.60 170.49,156.44 171.64,156.27 172.80,156.10 173.96,155.93 175.11,155.76 176.27,155.58 177.42,155.41 178.58,155.23 179.73,155.05 180.89,154.87 182.04,154.68 183.20,154.50 184.36,154.31 185.51,154.12 186.67,153.93 187.82,153.74 188.98,153.55 190.13,153.35 191.29,153.15 192.44,152.95 193.60,152.75 194.76,152.55 195.91,152.34 197.07,152.14 198.22,151.93 199.38,151.72 200.53,151.50 201.69,151.29 202.84,151.07 204.00,150.86 205.16,150.63 206.31,150.41 207.47,150.19 208.62,149.96 209.78,149.73 210.93,149.50 212.09,149.27 213.24,149.04 214.40,148.80 215.56,148.56 216.71,148.32 217.87,148.08 219.02,147.84 220.18,147.59 221.33,147.34 222.49,147.09 223.64,146.84 224.80,146.59 225.96,146.33 227.11,146.07 228.27,145.81 229.42,145.55 230.58,145.29 231.73,145.02 232.89,144.75 234.04,144.48 235.20,144.21 236.36,143.93 237.51,143.65 238.67,143.37 239.82,143.09 240.98,142.81 242.13,142.52 243.29,142.24 244.44,141.95 245.60,141.65 246.76,141.36 247.91,141.06 249.07,140.76 250.22,140.46 251.38,140.16 252.53,139.85 253.69,139.54 254.84,139.23 256.00,138.92 257.16,138.61 258.31,138.29 259.47,137.97 260.62,137.65 261.78,137.32 262.93,137.00 264.09,136.67 265.24,136.34 266.40,136.00 267.56,135.67 268.71,135.33 269.87,134.99 271.02,134.64 272.18,134.30 273.33,133.95 274.49,133.60 275.64,133.25 276.80,132.89 277.96,132.53 279.11,132.17 280.27,131.81 281.42,131.44 282.58,131.07 283.73,130.70 284.89,130.33 286.04,129.96 287.20,129.58 288.36,129.20 289.51,128.81 290.67,128.43 291.82,128.04 292.98,127.65 294.13,127.25 295.29,126.86 296.44,126.46 297.60,126.05 298.76,125.65 299.91,125.24 301.07,124.83 302.22,124.42 303.38,124.00 304.53,123.58 305.69,123.16 306.84,122.74 308.00,122.31 309.16,121.88 310.31,121.45 311.47,121.02 312.62,120.58 313.78,120.14 314.93,119.69 316.09,119.25 317.24,118.80 318.40,118.34 319.56,117.89 320.71,117.43 321.87,116.97 323.02,116.50 324.18,116.04 325.33,115.57 326.49,115.09 327.64,114.62 328.80,114.14 329.96,113.65 331.11,113.17 332.27,112.68 333.42,112.19 334.58,111.69 335.73,111.19 336.89,110.69 338.04,110.19 339.20,109.68 340.36,109.17 341.51,108.65 342.67,108.14 343.82,107.62 344.98,107.09 346.13,106.57 347.29,106.03 348.44,105.50 349.60,104.96 350.76,104.42 351.91,103.88 353.07,103.33 354.22,102.78 355.38,102.23 356.53,101.67 357.69,101.11 358.84,100.54 360.00,99.98 361.16,99.40 362.31,98.83 363.47,98.25 364.62,97.67 365.78,97.08 366.93,96.49 368.09,95.90 369.24,95.30 370.40,94.70 371.56,94.10 372.71,93.49 373.87,92.88 375.02,92.26 376.18,91.65 377.33,91.02 378.49,90.40 379.64,89.77 380.80,89.13 381.96,88.49 383.11,87.85 384.27,87.21 385.42,86.56 386.58,85.90 387.73,85.25 388.89,84.58 390.04,83.92 391.20,83.25 392.36,82.58 393.51,81.90 394.67,81.22 395.82,80.53 396.98,79.84 398.13,79.15 399.29,78.45 400.44,77.75 401.60,77.04 402.76,76.33 403.91,75.61 405.07,74.89 406.22,74.17 407.38,73.44 408.53,72.71 409.69,71.97 410.84,71.23 412.00,70.49 413.16,69.74 414.31,68.98 415.47,68.22 416.62,67.46 417.78,66.69 418.93,65.92 420.09,65.14 421.24,64.36 422.40,63.58 423.56,62.78 424.71,61.99 425.87,61.19 427.02,60.38 428.18,59.57 429.33,58.76 430.49,57.94 431.64,57.12 432.80,56.29 433.96,55.45 435.11,54.61 436.27,53.77 437.42,52.92 438.58,52.07 439.73,51.21 440.89,50.35 442.04,49.48 443.20,48.60 444.36,47.72 445.51,46.84 446.67,45.95 447.82,45.06 448.98,44.16 450.13,43.25 451.29,42.34 452.44,41.43 453.60,40.51 454.76,39.58 455.91,38.65 457.07,37.71 458.22,36.77 459.38,35.82 460.53,34.87 461.69,33.91 462.84,32.94 464.00,31.97"/><polyline fill="none" stroke="#ba522e" stroke-width="2.5" points="48.00,165.00 49.16,165.00 50.31,165.00 51.47,164.99 52.62,164.98 53.78,164.97 54.93,164.96 56.09,164.95 57.24,164.93 58.40,164.91 59.56,164.89 60.71,164.87 61.87,164.84 63.02,164.81 64.18,164.78 65.33,164.75 66.49,164.72 67.64,164.68 68.80,164.64 69.96,164.60 71.11,164.56 72.27,164.51 73.42,164.46 74.58,164.41 75.73,164.36 76.89,164.31 78.04,164.25 79.20,164.19 80.36,164.13 81.51,164.07 82.67,164.00 83.82,163.94 84.98,163.87 86.13,163.79 87.29,163.72 88.44,163.64 89.60,163.57 90.76,163.49 91.91,163.40 93.07,163.32 94.22,163.23 95.38,163.14 96.53,163.05 97.69,162.96 98.84,162.86 100.00,162.76 101.16,162.66 102.31,162.56 103.47,162.46 104.62,162.35 105.78,162.24 106.93,162.13 108.09,162.02 109.24,161.90 110.40,161.79 111.56,161.67 112.71,161.55 113.87,161.42 115.02,161.30 116.18,161.17 117.33,161.04 118.49,160.91 119.64,160.77 120.80,160.64 121.96,160.50 123.11,160.36 124.27,160.22 125.42,160.07 126.58,159.93 127.73,159.78 128.89,159.63 130.04,159.48 131.20,159.32 132.36,159.16 133.51,159.01 134.67,158.84 135.82,158.68 136.98,158.52 138.13,158.35 139.29,158.18 140.44,158.01 141.60,157.84 142.76,157.66 143.91,157.49 145.07,157.31 146.22,157.13 147.38,156.94 148.53,156.76 149.69,156.57 150.84,156.38 152.00,156.19 153.16,156.00 154.31,155.81 155.47,155.61 156.62,155.41 157.78,155.21 158.93,155.01 160.09,154.81 161.24,154.60 162.40,154.39 163.56,154.18 164.71,153.97 165.87,153.76 167.02,153.54 168.18,153.32 169.33,153.10 170.49,152.88 171.64,152.66 172.80,152.44 173.96,152.21 175.11,151.98 176.27,151.75 177.42,151.52 178.58,151.29 179.73,151.05 180.89,150.81 182.04,150.57 183.20,150.33 184.36,150.09 185.51,149.85 186.67,149.60 187.82,149.35 188.98,149.10 190.13,148.85 191.29,148.60 192.44,148.34 193.60,148.09 194.76,147.83 195.91,147.57 197.07,147.31 198.22,147.04 199.38,146.78 200.53,146.51 201.69,146.25 202.84,145.98 204.00,145.70 205.16,145.43 206.31,145.16 207.47,144.88 208.62,144.60 209.78,144.32 210.93,144.04 212.09,143.76 213.24,143.48 214.40,143.19 215.56,142.90 216.71,142.61 217.87,142.32 219.02,142.03 220.18,141.74 221.33,141.44 222.49,141.15 223.64,140.85 224.80,140.55 225.96,140.25 227.11,139.95 228.27,139.65 229.42,139.34 230.58,139.03 231.73,138.73 232.89,138.42 234.04,138.11 235.20,137.80 236.36,137.48 237.51,137.17 238.67,136.85 239.82,136.53 240.98,136.22 242.13,135.90 243.29,135.57 244.44,135.25 245.60,134.93 246.76,134.60 247.91,134.28 249.07,133.95 250.22,133.62 251.38,133.29 252.53,132.96 253.69,132.62 254.84,132.29 256.00,131.96 257.16,131.62 258.31,131.28 259.47,130.94 260.62,130.60 261.78,130.26 262.93,129.92 264.09,129.58 265.24,129.23 266.40,128.89 267.56,128.54 268.71,128.19 269.87,127.85 271.02,127.50 272.18,127.15 273.33,126.79 274.49,126.44 275.64,126.09 276.80,125.73 277.96,125.38 279.11,125.02 280.27,124.66 281.42,124.30 282.58,123.94 283.73,123.58 284.89,123.22 286.04,122.86 287.20,122.50 288.36,122.13 289.51,121.77 290.67,121.40 291.82,121.03 292.98,120.67 294.13,120.30 295.29,119.93 296.44,119.56 297.60,119.19 298.76,118.82 299.91,118.44 301.07,118.07 302.22,117.70 303.38,117.32 304.53,116.95 305.69,116.57 306.84,116.19 308.00,115.81 309.16,115.44 310.31,115.06 311.47,114.68 312.62,114.30 313.78,113.92 314.93,113.53 316.09,113.15 317.24,112.77 318.40,112.39 319.56,112.00 320.71,111.62 321.87,111.23 323.02,110.85 324.18,110.46 325.33,110.07 326.49,109.69 327.64,109.30 328.80,108.91 329.96,108.52 331.11,108.13 332.27,107.74 333.42,107.35 334.58,106.96 335.73,106.57 336.89,106.18 338.04,105.79 339.20,105.40 340.36,105.01 341.51,104.61 342.67,104.22 343.82,103.83 344.98,103.43 346.13,103.04 347.29,102.65 348.44,102.25 349.60,101.86 350.76,101.46 351.91,101.07 353.07,100.67 354.22,100.28 355.38,99.88 356.53,99.48 357.69,99.09 358.84,98.69 360.00,98.29 361.16,97.90 362.31,97.50 363.47,97.10 364.62,96.71 365.78,96.31 366.93,95.91 368.09,95.52 369.24,95.12 370.40,94.72 371.56,94.32 372.71,93.93 373.87,93.53 375.02,93.13 376.18,92.74 377.33,92.34 378.49,91.94 379.64,91.54 380.80,91.15 381.96,90.75 383.11,90.35 384.27,89.96 385.42,89.56 386.58,89.16 387.73,88.77 388.89,88.37 390.04,87.97 391.20,87.58 392.36,87.18 393.51,86.79 394.67,86.39 395.82,86.00 396.98,85.60 398.13,85.21 399.29,84.81 400.44,84.42 401.60,84.03 402.76,83.63 403.91,83.24 405.07,82.85 406.22,82.46 407.38,82.06 408.53,81.67 409.69,81.28 410.84,80.89 412.00,80.50 413.16,80.11 414.31,79.72 415.47,79.33 416.62,78.94 417.78,78.56 418.93,78.17 420.09,77.78 421.24,77.39 422.40,77.01 423.56,76.62 424.71,76.24 425.87,75.85 427.02,75.47 428.18,75.09 429.33,74.70 430.49,74.32 431.64,73.94 432.80,73.56 433.96,73.18 435.11,72.80 436.27,72.42 437.42,72.04 438.58,71.66 439.73,71.29 440.89,70.91 442.04,70.53 443.20,70.16 444.36,69.79 445.51,69.41 446.67,69.04 447.82,68.67 448.98,68.30 450.13,67.93 451.29,67.56 452.44,67.19 453.60,66.82 454.76,66.45 455.91,66.09 457.07,65.72 458.22,65.36 459.38,65.00 460.53,64.63 461.69,64.27 462.84,63.91 464.00,63.55"/></svg><figcaption class="small muted">虛線為 1 mm 命令。藍線為低增益，橘線為高增益。僅顯示起始段。</figcaption></figure>
+ <details><summary>MATLAB 驗算程式</summary><pre>a=2500; b=5; s=tf('s'); G=b/(s^2-a);
+t=0:1e-5:0.5;
+ctrl={0.8*a/b,1.2*a/b};
+for j=1:numel(ctrl)
+ T=feedback(ctrl{j}*G,1);
+ y=step(0.001*T,t)*1000;
+ figure; plot(t,y); grid on
+ xlabel('t (s)'); ylabel('z (mm)');
+ disp(pole(T))
+ if isstable(T)
+  disp(stepinfo(y,t,dcgain(T),'SettlingTimeThreshold',0.05))
+  disp([max(y),1-dcgain(T)])
+ end
+end</pre></details>
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>分界 Kp <input inputmode="decimal" data-value="500" autocomplete="off"></label><label>低增益正極點 <input inputmode="decimal" data-value="22.360679774997898" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-model">← 上一題</a><a href="#try-pd">下一題 →</a></footer></section><section id="try-pd" hidden><article><small>自動控制　·　自編同型題　 8 / 16</small><h1>PD 控制的穩定範圍與步階響應</h1><p>列 Routh 表，求穩定條件。以兩個 −100 為示範極點，檢查 5 mm 氣隙並求穩態誤差。</p><div class="equations">G(s) = 5/(s² − 2500)，負單位回授，輸入 1 mm 階躍</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　把控制器乘進開迴路</summary><div class="equations">C = Kp + Kd·s
+L = b(Kp + Kd·s)/(s² − a)
+T = b(Kd·s + Kp)/P(s)
+P = s² + bKd·s + bKp − a</div><p>負回授 T = L/(1 + L)，通分後把開迴路分母與分子相加。這裡 Ki 是積分增益。</p></details><details open><summary>2　依次填 Routh 表</summary><div class="equations">s²　1　　 bKp − a
+s¹　bKd　 0
+s⁰　bKp − a
+bKd &gt; 0，bKp − a &gt; 0
+Kp &gt; 2500/5 ≈ 500.000000</div><p>第一欄全為正。b 為正，所以 Kd &gt; 0。若 Kd = 0 就退回上一題。</p></details><details open><summary>3　選一組穩定極點，逐項對係數</summary><div class="equations">P = (s + 100)² = s² + 200s + 10000
+Kd = 200/5 ≈ 40.000000
+Kp = (10000 + 2500)/5 ≈ 2500.000000</div><p>這是一組示範設計。分子也有零點，規格必須用完整閉迴路再驗算。</p></details><details open><summary>4　用終值定理算誤差</summary><div class="equations">e∞ = lim s·(1 − T)/s = 1 − T(0)
+= 1 − (12500/10000) = −0.25 mm
+z∞ = 1 − e∞ = 1.25 mm</div><p>閉迴路兩極點都在左半平面才能這樣算。負誤差代表實際位置高於命令。</p></details><details open><summary>5　核對氣隙限制</summary><div class="equations">Z = (200s + 12500)/[s(s + 100)²]
+= 1.25/s − 1.25/(s + 100) + 75/(s + 100)²
+z(t) = 1.25 + (75t − 1.25)exp(−100t)
+峰值 ≈ 1.302113 mm，出現在 0.02667 s</div><p>用 0.00001 秒取樣至 0.5 秒，峰值小於 5 mm，末值與終值定理相符。</p></details>
+ <figure style="margin:12px 0"><svg viewBox="0 0 480 200" role="img" aria-label="位移對時間的響應" style="width:100%"><path d="M48 10V165H467" stroke="#748198" fill="none"/><path d="M48 62.837158679072914 H467" stroke="#748198" stroke-dasharray="4 4"/><g fill="#495873" font-size="13"><text x="4" y="13">mm</text><text x="18" y="66.83715867907291">1</text><text x="36" y="185">0</text><text x="413" y="185">0.08 s</text><text x="60" y="15">峰值 1.302 mm</text></g><polyline fill="none" stroke="#234bb4" stroke-width="2.5" points="48.00,165.00 49.16,160.53 50.31,156.19 51.47,151.99 52.62,147.91 53.78,143.95 54.93,140.12 56.09,136.40 57.24,132.80 58.40,129.30 59.56,125.92 60.71,122.64 61.87,119.46 63.02,116.38 64.18,113.39 65.33,110.50 66.49,107.70 67.64,104.98 68.80,102.35 69.96,99.81 71.11,97.34 72.27,94.96 73.42,92.64 74.58,90.41 75.73,88.24 76.89,86.14 78.04,84.11 79.20,82.15 80.36,80.25 81.51,78.41 82.67,76.64 83.82,74.92 84.98,73.25 86.13,71.64 87.29,70.09 88.44,68.59 89.60,67.13 90.76,65.73 91.91,64.37 93.07,63.06 94.22,61.80 95.38,60.57 96.53,59.39 97.69,58.25 98.84,57.15 100.00,56.09 101.16,55.06 102.31,54.07 103.47,53.12 104.62,52.20 105.78,51.31 106.93,50.45 108.09,49.63 109.24,48.83 110.40,48.07 111.56,47.33 112.71,46.62 113.87,45.93 115.02,45.27 116.18,44.64 117.33,44.03 118.49,43.44 119.64,42.88 120.80,42.34 121.96,41.81 123.11,41.31 124.27,40.83 125.42,40.37 126.58,39.93 127.73,39.50 128.89,39.09 130.04,38.70 131.20,38.33 132.36,37.97 133.51,37.63 134.67,37.30 135.82,36.98 136.98,36.68 138.13,36.39 139.29,36.12 140.44,35.86 141.60,35.61 142.76,35.37 143.91,35.14 145.07,34.93 146.22,34.72 147.38,34.53 148.53,34.34 149.69,34.16 150.84,34.00 152.00,33.84 153.16,33.69 154.31,33.55 155.47,33.42 156.62,33.29 157.78,33.17 158.93,33.06 160.09,32.96 161.24,32.86 162.40,32.77 163.56,32.68 164.71,32.60 165.87,32.53 167.02,32.46 168.18,32.40 169.33,32.34 170.49,32.29 171.64,32.24 172.80,32.20 173.96,32.16 175.11,32.13 176.27,32.09 177.42,32.07 178.58,32.04 179.73,32.02 180.89,32.01 182.04,31.99 183.20,31.98 184.36,31.98 185.51,31.97 186.67,31.97 187.82,31.97 188.98,31.98 190.13,31.98 191.29,31.99 192.44,32.00 193.60,32.02 194.76,32.03 195.91,32.05 197.07,32.07 198.22,32.09 199.38,32.11 200.53,32.13 201.69,32.16 202.84,32.18 204.00,32.21 205.16,32.24 206.31,32.27 207.47,32.30 208.62,32.33 209.78,32.37 210.93,32.40 212.09,32.43 213.24,32.47 214.40,32.51 215.56,32.54 216.71,32.58 217.87,32.62 219.02,32.66 220.18,32.70 221.33,32.74 222.49,32.78 223.64,32.82 224.80,32.86 225.96,32.91 227.11,32.95 228.27,32.99 229.42,33.03 230.58,33.08 231.73,33.12 232.89,33.16 234.04,33.21 235.20,33.25 236.36,33.29 237.51,33.34 238.67,33.38 239.82,33.42 240.98,33.47 242.13,33.51 243.29,33.55 244.44,33.60 245.60,33.64 246.76,33.68 247.91,33.73 249.07,33.77 250.22,33.81 251.38,33.85 252.53,33.90 253.69,33.94 254.84,33.98 256.00,34.02 257.16,34.06 258.31,34.10 259.47,34.15 260.62,34.19 261.78,34.23 262.93,34.27 264.09,34.31 265.24,34.35 266.40,34.39 267.56,34.42 268.71,34.46 269.87,34.50 271.02,34.54 272.18,34.58 273.33,34.61 274.49,34.65 275.64,34.69 276.80,34.73 277.96,34.76 279.11,34.80 280.27,34.83 281.42,34.87 282.58,34.90 283.73,34.94 284.89,34.97 286.04,35.00 287.20,35.04 288.36,35.07 289.51,35.10 290.67,35.13 291.82,35.17 292.98,35.20 294.13,35.23 295.29,35.26 296.44,35.29 297.60,35.32 298.76,35.35 299.91,35.38 301.07,35.41 302.22,35.44 303.38,35.47 304.53,35.49 305.69,35.52 306.84,35.55 308.00,35.58 309.16,35.60 310.31,35.63 311.47,35.65 312.62,35.68 313.78,35.71 314.93,35.73 316.09,35.75 317.24,35.78 318.40,35.80 319.56,35.83 320.71,35.85 321.87,35.87 323.02,35.90 324.18,35.92 325.33,35.94 326.49,35.96 327.64,35.98 328.80,36.00 329.96,36.03 331.11,36.05 332.27,36.07 333.42,36.09 334.58,36.11 335.73,36.13 336.89,36.14 338.04,36.16 339.20,36.18 340.36,36.20 341.51,36.22 342.67,36.24 343.82,36.25 344.98,36.27 346.13,36.29 347.29,36.30 348.44,36.32 349.60,36.34 350.76,36.35 351.91,36.37 353.07,36.38 354.22,36.40 355.38,36.42 356.53,36.43 357.69,36.44 358.84,36.46 360.00,36.47 361.16,36.49 362.31,36.50 363.47,36.51 364.62,36.53 365.78,36.54 366.93,36.55 368.09,36.57 369.24,36.58 370.40,36.59 371.56,36.60 372.71,36.62 373.87,36.63 375.02,36.64 376.18,36.65 377.33,36.66 378.49,36.67 379.64,36.68 380.80,36.69 381.96,36.70 383.11,36.71 384.27,36.72 385.42,36.73 386.58,36.74 387.73,36.75 388.89,36.76 390.04,36.77 391.20,36.78 392.36,36.79 393.51,36.80 394.67,36.81 395.82,36.82 396.98,36.83 398.13,36.83 399.29,36.84 400.44,36.85 401.60,36.86 402.76,36.87 403.91,36.87 405.07,36.88 406.22,36.89 407.38,36.90 408.53,36.90 409.69,36.91 410.84,36.92 412.00,36.92 413.16,36.93 414.31,36.94 415.47,36.94 416.62,36.95 417.78,36.96 418.93,36.96 420.09,36.97 421.24,36.97 422.40,36.98 423.56,36.99 424.71,36.99 425.87,37.00 427.02,37.00 428.18,37.01 429.33,37.01 430.49,37.02 431.64,37.02 432.80,37.03 433.96,37.03 435.11,37.04 436.27,37.04 437.42,37.05 438.58,37.05 439.73,37.06 440.89,37.06 442.04,37.06 443.20,37.07 444.36,37.07 445.51,37.08 446.67,37.08 447.82,37.09 448.98,37.09 450.13,37.09 451.29,37.10 452.44,37.10 453.60,37.10 454.76,37.11 455.91,37.11 457.07,37.11 458.22,37.12 459.38,37.12 460.53,37.12 461.69,37.13 462.84,37.13 464.00,37.13"/></svg><figcaption class="small muted">虛線為 1 mm 命令。藍線為示範參數的位移。</figcaption></figure>
+ <details><summary>MATLAB 驗算程式</summary><pre>a=2500; b=5; s=tf('s'); G=b/(s^2-a);
+t=0:1e-5:0.5;
+ctrl={(12500+200*s)/b};
+for j=1:numel(ctrl)
+ T=feedback(ctrl{j}*G,1);
+ y=step(0.001*T,t)*1000;
+ figure; plot(t,y); grid on
+ xlabel('t (s)'); ylabel('z (mm)');
+ disp(pole(T))
+ if isstable(T)
+  disp(stepinfo(y,t,dcgain(T),'SettlingTimeThreshold',0.05))
+  disp([max(y),1-dcgain(T)])
+ end
+end</pre></details>
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>示範 Kp <input inputmode="decimal" data-value="2500" autocomplete="off"></label><label>示範 Kd <input inputmode="decimal" data-value="40" autocomplete="off"></label><label>穩態誤差 (mm) <input inputmode="decimal" data-value="-0.25" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-p">← 上一題</a><a href="#try-pid">下一題 →</a></footer></section><section id="try-pid" hidden><article><small>自動控制　·　自編同型題　 9 / 16</small><h1>PID 控制的穩定範圍與步階響應</h1><p>列 Routh 表，求穩定條件。示範如何讓超越量低於 40%、5% 安定時間小於 0.2 s、上升時間小於 0.02 s。示範極點取三個 −150。</p><div class="equations">G(s) = 5/(s² − 2500)，負單位回授，輸入 1 mm 階躍</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　把控制器乘進開迴路</summary><div class="equations">C = Kp + Ki/s + Kd·s
+L = b(Kd·s² + Kp·s + Ki)/[s(s² − a)]
+T = b(Kd·s² + Kp·s + Ki)/P(s)
+P = s³ + bKd·s² + (bKp − a)s + bKi</div><p>負回授 T = L/(1 + L)，通分後把開迴路分母與分子相加。這裡 Ki 是積分增益。</p></details><details open><summary>2　依次填 Routh 表</summary><div class="equations">s³　1　　　 bKp − a
+s²　bKd　　 bKi
+s¹　[bKd(bKp − a) − bKi]/(bKd)　 0
+s⁰　bKi　　 0
+Kd &gt; 0，0 &lt; Ki &lt; Kd(bKp − a)
+Kp &gt; 2500/5 ≈ 500.000000</div><p>第一欄全為正。第三列的不等式兩邊同乘正數 bKd，再除以 b，就得到 Ki 的上界。</p></details><details open><summary>3　選一組穩定極點，逐項對係數</summary><div class="equations">P = (s + 150)³
+= s³ + 450s² + 67500s + 3375000
+Kd = 450/5 ≈ 90.000000
+Kp = (67500 + 2500)/5 ≈ 14000.000000
+Ki = 3375000/5 ≈ 675000.000000</div><p>這是一組示範設計。分子也有零點，規格必須用完整閉迴路再驗算。</p></details><details open><summary>4　把誤差做部分分式</summary><div class="equations">E = (1 − T)/s = (s² − a)/(s + 150)³
+令 x = s + 150，s² = x² − 300x + 22500
+E = 1/x − 300/x² + (22500 − a)/x³
+z(t) = 1 − exp(−150t)[1 − 300t + (22500 − a)t²/2]</div><p>1/(s+p)³ 反轉換為 t²exp(−pt)/2。位移以 mm 表示，終值為 1。</p></details><details open><summary>5　逐一驗證三項規格</summary><div class="equations">峰值 = 1.231351 mm
+超越量 = (峰值 − 1) × 100% ≈ 23.135% &lt; 40%
+5% 安定時間 ≈ 0.01999 s &lt; 0.2 s
+10–90% 上升時間 = 0.00313 − 0.00023 ≈ 0.00290 s
+首次到達 1 mm ≈ 0.00382 s</div><p>以 0.00001 秒取樣，找最後一次離開 0.95～1.05 mm 後的下一點。兩種上升時間定義都小於 0.02 秒。</p></details>
+ <figure style="margin:12px 0"><svg viewBox="0 0 480 200" role="img" aria-label="位移對時間的響應" style="width:100%"><path d="M48 10V165H467" stroke="#748198" fill="none"/><path d="M48 56.96604591469276 H467" stroke="#748198" stroke-dasharray="4 4"/><g fill="#495873" font-size="13"><text x="4" y="13">mm</text><text x="18" y="60.96604591469276">1</text><text x="36" y="185">0</text><text x="413" y="185">0.08 s</text><text x="60" y="15">峰值 1.231 mm</text></g><polyline fill="none" stroke="#234bb4" stroke-width="2.5" points="48.00,165.00 49.16,154.54 50.31,144.76 51.47,135.60 52.62,127.05 53.78,119.06 54.93,111.61 56.09,104.66 57.24,98.20 58.40,92.18 59.56,86.59 60.71,81.41 61.87,76.60 63.02,72.15 64.18,68.04 65.33,64.25 66.49,60.75 67.64,57.54 68.80,54.59 69.96,51.90 71.11,49.43 72.27,47.19 73.42,45.15 74.58,43.31 75.73,41.65 76.89,40.16 78.04,38.82 79.20,37.64 80.36,36.60 81.51,35.68 82.67,34.89 83.82,34.21 84.98,33.63 86.13,33.15 87.29,32.76 88.44,32.46 89.60,32.24 90.76,32.08 91.91,32.00 93.07,31.97 94.22,32.00 95.38,32.09 96.53,32.22 97.69,32.39 98.84,32.61 100.00,32.86 101.16,33.14 102.31,33.46 103.47,33.80 104.62,34.16 105.78,34.55 106.93,34.95 108.09,35.37 109.24,35.80 110.40,36.25 111.56,36.71 112.71,37.17 113.87,37.65 115.02,38.13 116.18,38.61 117.33,39.10 118.49,39.58 119.64,40.07 120.80,40.56 121.96,41.05 123.11,41.53 124.27,42.02 125.42,42.49 126.58,42.97 127.73,43.44 128.89,43.90 130.04,44.36 131.20,44.81 132.36,45.26 133.51,45.70 134.67,46.13 135.82,46.55 136.98,46.97 138.13,47.37 139.29,47.77 140.44,48.16 141.60,48.54 142.76,48.92 143.91,49.28 145.07,49.64 146.22,49.98 147.38,50.32 148.53,50.65 149.69,50.97 150.84,51.28 152.00,51.59 153.16,51.88 154.31,52.17 155.47,52.45 156.62,52.71 157.78,52.98 158.93,53.23 160.09,53.47 161.24,53.71 162.40,53.94 163.56,54.16 164.71,54.37 165.87,54.58 167.02,54.78 168.18,54.97 169.33,55.15 170.49,55.33 171.64,55.50 172.80,55.67 173.96,55.83 175.11,55.98 176.27,56.12 177.42,56.26 178.58,56.40 179.73,56.53 180.89,56.65 182.04,56.77 183.20,56.88 184.36,56.99 185.51,57.09 186.67,57.19 187.82,57.28 188.98,57.37 190.13,57.45 191.29,57.53 192.44,57.61 193.60,57.68 194.76,57.75 195.91,57.81 197.07,57.87 198.22,57.93 199.38,57.98 200.53,58.03 201.69,58.08 202.84,58.12 204.00,58.17 205.16,58.20 206.31,58.24 207.47,58.27 208.62,58.30 209.78,58.33 210.93,58.36 212.09,58.38 213.24,58.40 214.40,58.42 215.56,58.44 216.71,58.46 217.87,58.47 219.02,58.48 220.18,58.49 221.33,58.50 222.49,58.51 223.64,58.52 224.80,58.52 225.96,58.52 227.11,58.53 228.27,58.53 229.42,58.53 230.58,58.52 231.73,58.52 232.89,58.52 234.04,58.51 235.20,58.51 236.36,58.50 237.51,58.49 238.67,58.49 239.82,58.48 240.98,58.47 242.13,58.46 243.29,58.45 244.44,58.44 245.60,58.43 246.76,58.41 247.91,58.40 249.07,58.39 250.22,58.38 251.38,58.36 252.53,58.35 253.69,58.33 254.84,58.32 256.00,58.30 257.16,58.29 258.31,58.27 259.47,58.26 260.62,58.24 261.78,58.23 262.93,58.21 264.09,58.20 265.24,58.18 266.40,58.16 267.56,58.15 268.71,58.13 269.87,58.12 271.02,58.10 272.18,58.08 273.33,58.07 274.49,58.05 275.64,58.03 276.80,58.02 277.96,58.00 279.11,57.99 280.27,57.97 281.42,57.95 282.58,57.94 283.73,57.92 284.89,57.91 286.04,57.89 287.20,57.88 288.36,57.86 289.51,57.85 290.67,57.83 291.82,57.82 292.98,57.80 294.13,57.79 295.29,57.77 296.44,57.76 297.60,57.74 298.76,57.73 299.91,57.72 301.07,57.70 302.22,57.69 303.38,57.68 304.53,57.66 305.69,57.65 306.84,57.64 308.00,57.62 309.16,57.61 310.31,57.60 311.47,57.59 312.62,57.57 313.78,57.56 314.93,57.55 316.09,57.54 317.24,57.53 318.40,57.52 319.56,57.51 320.71,57.49 321.87,57.48 323.02,57.47 324.18,57.46 325.33,57.45 326.49,57.44 327.64,57.43 328.80,57.42 329.96,57.41 331.11,57.40 332.27,57.40 333.42,57.39 334.58,57.38 335.73,57.37 336.89,57.36 338.04,57.35 339.20,57.34 340.36,57.34 341.51,57.33 342.67,57.32 343.82,57.31 344.98,57.31 346.13,57.30 347.29,57.29 348.44,57.28 349.60,57.28 350.76,57.27 351.91,57.26 353.07,57.26 354.22,57.25 355.38,57.24 356.53,57.24 357.69,57.23 358.84,57.23 360.00,57.22 361.16,57.21 362.31,57.21 363.47,57.20 364.62,57.20 365.78,57.19 366.93,57.19 368.09,57.18 369.24,57.18 370.40,57.17 371.56,57.17 372.71,57.16 373.87,57.16 375.02,57.15 376.18,57.15 377.33,57.14 378.49,57.14 379.64,57.14 380.80,57.13 381.96,57.13 383.11,57.12 384.27,57.12 385.42,57.12 386.58,57.11 387.73,57.11 388.89,57.11 390.04,57.10 391.20,57.10 392.36,57.10 393.51,57.09 394.67,57.09 395.82,57.09 396.98,57.08 398.13,57.08 399.29,57.08 400.44,57.08 401.60,57.07 402.76,57.07 403.91,57.07 405.07,57.07 406.22,57.06 407.38,57.06 408.53,57.06 409.69,57.06 410.84,57.05 412.00,57.05 413.16,57.05 414.31,57.05 415.47,57.05 416.62,57.04 417.78,57.04 418.93,57.04 420.09,57.04 421.24,57.04 422.40,57.03 423.56,57.03 424.71,57.03 425.87,57.03 427.02,57.03 428.18,57.03 429.33,57.03 430.49,57.02 431.64,57.02 432.80,57.02 433.96,57.02 435.11,57.02 436.27,57.02 437.42,57.02 438.58,57.01 439.73,57.01 440.89,57.01 442.04,57.01 443.20,57.01 444.36,57.01 445.51,57.01 446.67,57.01 447.82,57.01 448.98,57.00 450.13,57.00 451.29,57.00 452.44,57.00 453.60,57.00 454.76,57.00 455.91,57.00 457.07,57.00 458.22,57.00 459.38,57.00 460.53,57.00 461.69,56.99 462.84,56.99 464.00,56.99"/></svg><figcaption class="small muted">虛線為 1 mm 命令。藍線為示範參數的位移。</figcaption></figure>
+ <details><summary>MATLAB 驗算程式</summary><pre>a=2500; b=5; s=tf('s'); G=b/(s^2-a);
+t=0:1e-5:0.5;
+ctrl={(70000+450*s+3375000/s)/b};
+for j=1:numel(ctrl)
+ T=feedback(ctrl{j}*G,1);
+ y=step(0.001*T,t)*1000;
+ figure; plot(t,y); grid on
+ xlabel('t (s)'); ylabel('z (mm)');
+ disp(pole(T))
+ if isstable(T)
+  disp(stepinfo(y,t,dcgain(T),'SettlingTimeThreshold',0.05))
+  disp([max(y),1-dcgain(T)])
+ end
+end</pre></details>
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>示範 Kp <input inputmode="decimal" data-value="14000" autocomplete="off"></label><label>示範 Kd <input inputmode="decimal" data-value="90" autocomplete="off"></label><label>示範 Ki <input inputmode="decimal" data-value="675000" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-pd">← 上一題</a><a href="#bjt">下一題 →</a></footer></section><section id="bjt" hidden><article><small>應用電子學　·　自編同型題　 10 / 16</small><h1>NPN 的偏壓與工作區</h1><p>NPN 射極接地，基極給定 Iᵦ = 20 μA。求集極電流 I꜀、V꜀ₑ 與工作區。若 Iᵦ 增為 60 μA，取 V꜀ₑ(sat) = 0.2 V，重算集極電流並判斷工作區。</p><div class="equations">V꜀꜀ = 10 V　·　R꜀ = 2 kΩ　·　β = 100</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　換成一致的單位</summary><div class="equations">20 μA = 0.020 mA
+60 μA = 0.060 mA</div><p>1 mA = 1000 μA。接下來用 mA 乘 kΩ，結果就是 V。</p></details><details open><summary>2　先算負載最多能提供多少電流</summary><div class="equations">10 = 2I꜀ + V꜀ₑ
+I꜀(sat) = (10 − 0.2)/2 = 4.9 mA</div><p>射極接地，電源電壓分給集極電阻與電晶體。飽和時電晶體仍留有 0.2 V。</p></details><details open><summary>3　基極給 20 μA</summary><div class="equations">I꜀ = βIᵦ = 100 × 0.020 = 2 mA
+V꜀ₑ = 10 − 2 × 2 = 6 V</div><p>2 &lt; 4.9，且集極電壓高於基極，主動區成立。</p></details><details open><summary>4　基極改成 60 μA</summary><div class="equations">試算 I꜀ = 100 × 0.060 = 6 mA
+試算 V꜀ₑ = 10 − 6 × 2 = −2 V</div><p>所需電流超過 4.9 mA。改用飽和模型，實際 I꜀ = 4.9 mA，V꜀ₑ = 0.2 V。</p></details><details open><summary>5　加回所有壓降</summary><div class="equations">4.9 × 2 + 0.2 = 10 V</div><p>跟電源相同。飽和後再加大基極電流，集極電流也受負載限制。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>20 μA 的 I꜀ mA<input inputmode="decimal" data-value="2" autocomplete="off"></label><label>20 μA 的 V꜀ₑ V<input inputmode="decimal" data-value="6" autocomplete="off"></label><label>60 μA 的 I꜀ mA<input inputmode="decimal" data-value="4.9" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-pid">← 上一題</a><a href="#bjt-loading">下一題 →</a></footer></section><section id="bjt-loading" hidden><article><small>應用電子學　·　自編同型題　 11 / 16</small><h1>忽略基極電流會差多少？</h1><p>假設 NPN 在主動區。比較計入基極負載與忽略基極網路壓降時的射極電流。</p><div class="equations">Vₜₕ = 2 V，Rₜₕ = 20 kΩ，Rₑ = 1 kΩ，Vᵦₑ = 0.7 V，β = 99</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　用一個未知數表示兩種電流</summary><div class="equations">Iₑ = Iᵦ + I꜀ = (1 + β)Iᵦ = 100Iᵦ
+Iᵦ = Iₑ/100</div><p>β = 99 是集極電流和基極電流的比值。射極電流還包含基極電流。</p></details><details open><summary>2　沿著基極迴路加總壓降</summary><div class="equations">Vₜₕ = RₜₕIᵦ + Vᵦₑ + RₑIₑ
+2 = 20(Iₑ/100) + 0.7 + 1Iₑ</div><p>電流用 mA、電阻用 kΩ。基極電流流過等效電阻，會分走一部分電壓。</p></details><details open><summary>3　移項再合併</summary><div class="equations">2 − 0.7 = (0.2 + 1)Iₑ
+Iₑ = 1.3/1.2 ≈ 1.0833 mA</div><p>驗算 0.2167 + 0.7 + 1.0833 ≈ 2 V。</p></details><details open><summary>4　忽略基極網路的壓降</summary><div class="equations">2 ≈ 0.7 + 1Iₑ
+Iₑ ≈ (2 − 0.7)/1 = 1.300 mA</div><p>只省略 20Iᵦ 那一項，仍保留接面壓降。</p></details><details open><summary>5　以計入負載的值為基準</summary><div class="equations">相對誤差 = [1.3/(1.3/1.2) − 1] × 100%
+= (1.2 − 1) × 100% = 20%</div><p>忽略負載會高估射極電流。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>計入負載的 Iₑ mA<input inputmode="decimal" data-value="1.0833333333333335" autocomplete="off"></label><label>忽略壓降的 Iₑ mA<input inputmode="decimal" data-value="1.3" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#bjt">← 上一題</a><a href="#try-bias">下一題 →</a></footer></section><section id="try-bias" hidden><article><small>應用電子學　·　自編同型題　 12 / 16</small><h1>三組共射極放大器的直流工作點</h1><p>每級由上下電阻分壓，射極經電阻接地，集極經電阻接電源。先求各級集極電流，再確認工作區。</p><div class="equations">各組 (R₁ = R₂, R꜀, Rₑ)，單位 kΩ，依序為 (16, 1.5, 8)、(24, 2.2, 12)、(12, 1, 9)。Vcc = 12 V，β = 100，VA = 100 V，VT = 25 mV。</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　先分清直流與交流</summary><div class="equations">Vₜₕ = 12 × R₂/(R₁ + R₂) = 6 V
+Rₜₕ = R₁R₂/(R₁ + R₂) = R₁/2
+Vₜₕ = IᵦRₜₕ + 0.7 + 101IᵦRₑ</div><p>三組上下電阻都相等。直流時電容開路，射極電阻保留。假設 Vᵦₑ = 0.7 V，忽略直流 Early 效應。電阻用 kΩ，電流用 mA。</p></details><details open><summary>2　第 1 組偏壓</summary><div class="equations">Iᵦ = 5.3/(8 + 101 × 8) = 0.00649510 mA
+I꜀ = 100Iᵦ ≈ 0.649510 mA
+Vₑ = 101Iᵦ × 8 ≈ 5.2480 V
+V꜀ = 12 − 0.649510 × 1.5 ≈ 11.0257 V</div><p>Vᵦ = Vₑ + 0.7 ≈ 5.9480 V，低於集極電位，主動區假設成立。</p></details><details open><summary>3　第 2 組偏壓</summary><div class="equations">Iᵦ = 5.3/(12 + 101 × 12) = 0.00433007 mA
+I꜀ = 100Iᵦ ≈ 0.433007 mA
+Vₑ = 101Iᵦ × 12 ≈ 5.2480 V
+V꜀ = 12 − 0.433007 × 2.2 ≈ 11.0474 V</div><p>Vᵦ = Vₑ + 0.7 ≈ 5.9480 V，低於集極電位，主動區假設成立。</p></details><details open><summary>4　第 3 組偏壓</summary><div class="equations">Iᵦ = 5.3/(6 + 101 × 9) = 0.00579235 mA
+I꜀ = 100Iᵦ ≈ 0.579235 mA
+Vₑ = 101Iᵦ × 9 ≈ 5.2652 V
+V꜀ = 12 − 0.579235 × 1 ≈ 11.4208 V</div><p>Vᵦ = Vₑ + 0.7 ≈ 5.9652 V，低於集極電位，主動區假設成立。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>第 1 組 Ic (mA) <input inputmode="decimal" data-value="0.6495098039215685" autocomplete="off"></label><label>第 2 組 Ic (mA) <input inputmode="decimal" data-value="0.43300653594771243" autocomplete="off"></label><label>第 3 組 Ic (mA) <input inputmode="decimal" data-value="0.5792349726775956" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#bjt-loading">← 上一題</a><a href="#try-gain">下一題 →</a></footer></section><section id="try-gain" hidden><article><small>應用電子學　·　自編同型題　 13 / 16</small><h1>從偏壓換算輸入電阻、輸出電阻與開路增益</h1><p>各級射極電阻都有旁路電容。中頻時，三組集極電流依次約為 0.6495098、0.4330065、0.5792350 mA。求各級等效參數。</p><div class="equations">各組 (R₁ = R₂, R꜀, Rₑ)，單位 kΩ，依序為 (16, 1.5, 8)、(24, 2.2, 12)、(12, 1, 9)。Vcc = 12 V，β = 100，VA = 100 V，VT = 25 mV。</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　中頻時射極電容等效短路</summary><div class="equations">gm = I꜀/0.025，rπ = 100/gm，ro ≈ 100/I꜀
+Rin = Rₜₕ ∥ rπ，Ro = R꜀ ∥ ro
+Avo = −gm × Ro</div><p>以 mA 和 V 相除得到 mS。兩電阻並聯用 xy/(x+y)。射極交流接地，輸出端開路時仍有集極電阻和 ro，負號代表反相。</p></details><details open><summary>2　第 1 組小訊號參數</summary><div class="equations">gm ≈ 0.649510/0.025 = 25.98039 mS
+rπ ≈ 100/25.98039 = 3.84906 kΩ
+ro ≈ 100/0.649510 = 153.9623 kΩ
+Rin = 8 ∥ 3.84906 ≈ 2.598726 kΩ
+Ro = 1.5 ∥ 153.9623 ≈ 1.485527 kΩ
+Avo ≈ −25.98039 × 1.485527 ≈ -38.594575</div><p>並聯結果應小於兩電阻中較小的那個。這個增益尚未計入下一級的負載。</p></details><details open><summary>3　第 2 組小訊號參數</summary><div class="equations">gm ≈ 0.433007/0.025 = 17.32026 mS
+rπ ≈ 100/17.32026 = 5.77358 kΩ
+ro ≈ 100/0.433007 = 230.9434 kΩ
+Rin = 12 ∥ 5.77358 ≈ 3.898089 kΩ
+Ro = 2.2 ∥ 230.9434 ≈ 2.179240 kΩ
+Avo ≈ −17.32026 × 2.179240 ≈ -37.745011</div><p>並聯結果應小於兩電阻中較小的那個。這個增益尚未計入下一級的負載。</p></details><details open><summary>4　第 3 組小訊號參數</summary><div class="equations">gm ≈ 0.579235/0.025 = 23.16940 mS
+rπ ≈ 100/23.16940 = 4.31604 kΩ
+ro ≈ 100/0.579235 = 172.6415 kΩ
+Rin = 6 ∥ 4.31604 ≈ 2.510288 kΩ
+Ro = 1 ∥ 172.6415 ≈ 0.994241 kΩ
+Avo ≈ −23.16940 × 0.994241 ≈ -23.035967</div><p>並聯結果應小於兩電阻中較小的那個。這個增益尚未計入下一級的負載。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>第 1 組 Avo <input inputmode="decimal" data-value="-38.59457491352631" autocomplete="off"></label><label>第 2 組 Avo <input inputmode="decimal" data-value="-37.745010763478625" autocomplete="off"></label><label>第 3 組 Avo <input inputmode="decimal" data-value="-23.03596653265239" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-bias">← 上一題</a><a href="#try-chain">下一題 →</a></footer></section><section id="try-chain" hidden><article><small>應用電子學　·　自編同型題　 14 / 16</small><h1>三級串接時，哪種順序的增益最大？</h1><p>訊號源電阻 50 Ω，喇叭 16 Ω。求六種串接的 Vo/Vs 並比較大小。以 123 代表 1 → 2 → 3。</p><div class="equations">各組 (R₁ = R₂, R꜀, Rₑ)，單位 kΩ，依序為 (16, 1.5, 8)、(24, 2.2, 12)、(12, 1, 9)。Vcc = 12 V，β = 100，VA = 100 V，VT = 25 mV。</div><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　分清楚每個分壓點</summary><div class="equations">以 i → j → k 為例，令 D(x,y) = y/(x + y)
+Vinᵢ/Vs = D(Rs,Rinᵢ)
+Vinⱼ/Vinᵢ = Avoᵢ × D(Roᵢ,Rinⱼ)
+Vinₖ/Vinⱼ = Avoⱼ × D(Roⱼ,Rinₖ)
+Vo/Vinₖ = Avoₖ × D(Roₖ,RL)</div><p>四式相乘，中間的電壓會消去，只剩 Vo/Vs。每個分壓的分子都是接收端電阻。</p></details><details open><summary>2　先統一單位，整理上一題結果</summary><div class="equations">Rs = 0.05 kΩ，RL = 0.016 kΩ
+1　Rin 2.59873，Ro 1.48553，Avo -38.59457
+2　Rin 3.89809，Ro 2.17924，Avo -37.74501
+3　Rin 2.51029，Ro 0.99424，Avo -23.03597</div><p>排序只改變分壓，不會改變三個開路增益的乘積。每組計算保留未捨入值。</p></details><details open><summary>3　1 → 2 → 3</summary><div class="equations">2.59873/(0.05000 + 2.59873) ≈ 0.9811230
+3.89809/(1.48553 + 3.89809) ≈ 0.7240652
+2.51029/(2.17924 + 2.51029) ≈ 0.5352965
+負載分壓 = 0.016/(0.99424 + 0.016) ≈ 0.01583780
+Vo/Vs ≈ -33557.70519 × 0.9811230 × 0.7240652 × 0.5352965 × 0.0158378
+≈ -202.107662 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>4　1 → 3 → 2</summary><div class="equations">2.59873/(0.05000 + 2.59873) ≈ 0.9811230
+2.51029/(1.48553 + 2.51029) ≈ 0.6282293
+3.89809/(0.99424 + 3.89809) ≈ 0.7967756
+負載分壓 = 0.016/(2.17924 + 0.016) ≈ 0.00728850
+Vo/Vs ≈ -33557.70519 × 0.9811230 × 0.6282293 × 0.7967756 × 0.0072885
+≈ -120.117926 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>5　2 → 1 → 3</summary><div class="equations">3.89809/(0.05000 + 3.89809) ≈ 0.9873356
+2.59873/(2.17924 + 2.59873) ≈ 0.5438980
+2.51029/(1.48553 + 2.51029) ≈ 0.6282293
+負載分壓 = 0.016/(0.99424 + 0.016) ≈ 0.01583780
+Vo/Vs ≈ -33557.70519 × 0.9873356 × 0.5438980 × 0.6282293 × 0.0158378
+≈ -179.303043 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>6　2 → 3 → 1</summary><div class="equations">3.89809/(0.05000 + 3.89809) ≈ 0.9873356
+2.51029/(2.17924 + 2.51029) ≈ 0.5352965
+2.59873/(0.99424 + 2.59873) ≈ 0.7232814
+負載分壓 = 0.016/(1.48553 + 0.016) ≈ 0.01065582
+Vo/Vs ≈ -33557.70519 × 0.9873356 × 0.5352965 × 0.7232814 × 0.0106558
+≈ -136.692776 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>7　3 → 1 → 2</summary><div class="equations">2.51029/(0.05000 + 2.51029) ≈ 0.9804709
+2.59873/(0.99424 + 2.59873) ≈ 0.7232814
+3.89809/(1.48553 + 3.89809) ≈ 0.7240652
+負載分壓 = 0.016/(2.17924 + 0.016) ≈ 0.00728850
+Vo/Vs ≈ -33557.70519 × 0.9804709 × 0.7232814 × 0.7240652 × 0.0072885
+≈ -125.588495 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>8　3 → 2 → 1</summary><div class="equations">2.51029/(0.05000 + 2.51029) ≈ 0.9804709
+3.89809/(0.99424 + 3.89809) ≈ 0.7967756
+2.59873/(2.17924 + 2.59873) ≈ 0.5438980
+負載分壓 = 0.016/(1.48553 + 0.016) ≈ 0.01065582
+Vo/Vs ≈ -33557.70519 × 0.9804709 × 0.7967756 × 0.5438980 × 0.0106558
+≈ -151.938293 V/V</div><p>前三行依序是訊號源到第一級、第一級到第二級、第二級到第三級。</p></details><details open><summary>9　依增益絕對值比較</summary><div class="equations">123　|Av| ≈ 202.107662
+213　|Av| ≈ 179.303043
+321　|Av| ≈ 151.938293
+231　|Av| ≈ 136.692776
+312　|Av| ≈ 125.588495
+132　|Av| ≈ 120.117926</div><p>選 1 → 2 → 3。三次反相使總增益為負。固定輸入和負載時，P = Vᵣₘₛ²/RL。這是中頻小訊號比較，實際輸出還受截止、飽和及電流限制。</p></details>
+ 
+ <details><summary>MATLAB 驗算程式</summary><pre>R=[16, 24, 12]; Rc=[1.5, 2.2, 1]; Re=[8, 12, 9];
+Rs=0.05; RL=0.016; RB=R/2;
+Ic=100*(12/2-0.7)./(RB+101*Re);
+gm=Ic/0.025; rp=100./gm; ro=100./Ic;
+Ri=1./(1./RB+1./rp); Ro=1./(1./Rc+1./ro);
+A=-gm.*Ro; P=perms(1:3); H=zeros(6,1);
+for n=1:6
+ i=P(n,1); j=P(n,2); k=P(n,3);
+ H(n)=prod(A)*Ri(i)/(Rs+Ri(i))*Ri(j)/(Ro(i)+Ri(j)) ...
+    *Ri(k)/(Ro(j)+Ri(k))*RL/(Ro(k)+RL);
+end
+disp([P H]); [peak,idx]=max(abs(H)); disp([P(idx,:) peak])</pre></details>
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>最佳順序（三位數） <input inputmode="decimal" data-value="123" autocomplete="off"></label><label>最大 |Av| <input inputmode="decimal" data-value="202.1076619091125" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-gain">← 上一題</a><a href="#pnp">下一題 →</a></footer></section><section id="pnp" hidden><article><small>應用電子學　·　自編同型題　 15 / 16</small><h1>為什麼要放棄主動區的電流？</h1><p>PNP 射極接 9 V，基極經 82 kΩ 接地，集極經 3 kΩ 接地。β = 80，VEB = 0.7 V，飽和時 VEC = 0.2 V。求集極電壓與電流。</p><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　先求基極電壓</summary><div class="equations">Vᵦ = Vₑ − 0.7 = 9 − 0.7 = 8.3 V
+Iᵦ = 8.3/82 ≈ 0.10122 mA</div><p>PNP 的射極電位較高。基極電阻另一端接地，電阻壓降就是基極電位。</p></details><details open><summary>2　檢查主動區</summary><div class="equations">I꜀ = 80 × 8.3/82 ≈ 8.098 mA
+試算 V꜀ = 8.098 × 3 ≈ 24.29 V</div><p>試算結果超過 9 V 電源，所以主動區假設失效。</p></details><details open><summary>3　依飽和模型重算</summary><div class="equations">V꜀ = 9 − 0.2 = 8.8 V
+I꜀ = 8.8/3 ≈ 2.933 mA</div><p>驗算 2.933 × 3 + 0.2 ≈ 9 V，符合迴路電壓。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>Vc (V) <input inputmode="decimal" data-value="8.8" autocomplete="off"></label><label>Ic (mA) <input inputmode="decimal" data-value="2.9333333333333336" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#try-chain">← 上一題</a><a href="#opamp">下一題 →</a></footer></section><section id="opamp" hidden><article><small>應用電子學　·　自編同型題　 16 / 16</small><h1>反相運算放大器為什麼要加負號？</h1><p>理想運放接 ±12 V 電源，正端接地。輸入 0.3 V 經 12 kΩ 接負端，回授電阻 48 kΩ。求電壓增益和輸出。</p><section class="card content-card derivation"><h2>逐步計算</h2><div class="walk-tools"><button class="button secondary" data-fold="none">先自己算</button><button class="button secondary" data-fold="next">看下一步</button><button class="button primary" data-fold="all">全部展開</button></div>
+ <details open><summary>1　先假設在線性區</summary><div class="equations">V₋ ≈ V₊ = 0 V，I₋ = 0</div><p>負回授使兩輸入端電位近似相同。負端電位接近地，但電流不會從該處流入理想運放。</p></details><details open><summary>2　由節點電流守恆列式</summary><div class="equations">(Vi − 0)/12 = (0 − Vo)/48
+48Vi = −12Vo
+Vo/Vi = −48/12 = −4</div><p>同一電流經過輸入電阻和回授電阻。負號來自回授電阻兩端的電壓方向。</p></details><details open><summary>3　代入輸入電壓</summary><div class="equations">Vo = −4 × 0.3 = −1.2 V
+0.3/12 = 1.2/48 = 0.025 mA</div><p>輸出在電源範圍內，且兩個電阻電流相等。</p></details>
+ 
+ 
+ <button class="button secondary" data-fold="answer">到答案核對 ↓</button></section></article>
+<form><h2>答案核對</h2><small style="width:100%">請填數值，四捨五入到小數第三位。</small><label>增益 <input inputmode="decimal" data-value="-4" autocomplete="off"></label><label>輸出 (V) <input inputmode="decimal" data-value="-1.2" autocomplete="off"></label><button class="primary">核對答案</button><output></output></form><footer><a href="#pnp">← 上一題</a><a href="#pole-basics">下一題 →</a></footer></section></div></div></main>
+<script>
+const all=(s,p=document)=>Array.from(p.querySelectorAll(s))
+function show(){const q=all('section[id]').find(s=>s.id===location.hash.slice(1))||all('section[id]')[0];for(const s of all('section[id]'))s.hidden=s!==q;for(const a of all('nav a')){if(a.hash==='#'+q.id){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}else a.removeAttribute('aria-current')}window.scrollTo(0,0);document.title=q.querySelector('h1').textContent+'｜逐步解題'}
+window.onhashchange=show;show()
+document.onclick=e=>{const action=e.target.dataset.fold;if(!action)return;const s=e.target.closest('section[id]'),rows=all('details',s).filter(d=>!d.querySelector('pre'));if(action==='answer')return s.querySelector('input').focus();if(action==='next'){if(rows.every(d=>d.open))rows.forEach(d=>d.open=false);const n=rows.find(d=>!d.open);n.open=true;n.scrollIntoView({block:'nearest'});return}rows.forEach(d=>d.open=action==='all');if(action==='none')all('details',s).forEach(d=>d.open=false)}
+document.onsubmit=e=>{e.preventDefault();const f=e.target;let fail=[];for(let i of all('input',f)){const x=i.value.trim().replace('−','-'),ok=x!==''&&Math.abs(Number(x)-Number(i.dataset.value))<=0.00051;i.setAttribute('aria-invalid',String(!ok));if(!ok)fail.push(i.parentElement.textContent.trim())}f.querySelector('output').textContent=fail.length?'請再檢查「'+fail.join('」、「')+'」的數值和單位。':'全部正確，可以挑戰下一題。'}
+document.oninput=e=>{if(e.target.form){e.target.form.querySelector('output').textContent='';e.target.removeAttribute('aria-invalid')}}
+</script></html>
