@@ -29,3 +29,9 @@
 
 - 維持現有樣式：方格底、題卡一次一題、藍色重點色。方格只是 `quiz.css` 裡的 CSS 背景，沒有圖檔，保留。
 - 不要新增裝飾。要改樣式時才讀 `quiz.css`。
+
+## 期末複習階梯（加密）
+
+- `final/ladder/` 只給本人用，內容加密在 `content.js`，輸入密碼才會解開。repo 是公開的，明文、題目截圖和密碼都不要 commit，也不要寫進 PR 或 commit 訊息。
+- 更新內容：`LADDER_PASSWORD='…' node final/ladder/encrypt.mjs <repo 外的明文資料夾>`，不要手改 `content.js`。
+- 換密碼加 `--new-salt`。舊 commit 仍可用舊密碼解開。
