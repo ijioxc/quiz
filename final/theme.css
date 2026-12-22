@@ -1,0 +1,119 @@
+/* 舊期末頁面（index、control、practice、electronics）的共同外觀，載入在各頁原本樣式之後。
+   顏色和首頁 portal.css 相同：冷色底、平面，橘色只給「現在該按的地方」。 */
+:root {
+  color-scheme: light;
+  --ground: #dbe6e1; --ink: #12302e; --mid: #3a5f59; --fibre: #98b2aa; --learned: #1f625b; --panel: #f5f9f7; --soft: #e5eeea; --focus: #ff8b3d;
+  /* final/index.html 原本的變數 */
+  --paper: var(--ground); --card: var(--panel); --muted: var(--mid); --line: #cfddd7; --accent: var(--learned); --teal: var(--learned);
+  --radius: 20px; --glass: var(--panel); --rim: 0 0 transparent; --shadow: 0 0 transparent;
+  background: var(--ground); color: var(--ink);
+}
+:root, body, button, input, select, textarea { font-family: "Chiron GoRound TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+body { --blue: var(--learned); --accent: var(--learned); --line: #cfddd7; background: var(--ground); color: var(--ink); }
+body, body *, body *::before, body *::after { box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+h1, h2, h3 { letter-spacing: 0; font-weight: 700; }
+a, h3 { color: var(--learned); }
+button, input, select, textarea { border-color: var(--fibre); }
+button:hover, summary:hover { color: var(--ink); background: var(--soft); }
+:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+small, .quiet, .muted { color: var(--mid); }
+progress, input { accent-color: var(--learned); }
+.visual-control-card h3, .vm-stage h3, .vm-detail h3, .ve-figure h3 { color: inherit; }
+
+/* ── 期末習題室 ── */
+.top { position: static; border: 0; background: none; }
+.brand { color: var(--ink); font-size: 1.125rem; font-weight: 700; }
+.brand-mark { display: none; }
+.top nav a { font-size: .9375rem; font-weight: 500; color: var(--mid); }
+.top nav a:hover, .top nav a[aria-current] { background: var(--panel); color: var(--ink); }
+.eyebrow, .term { letter-spacing: 0; font-size: .875rem; font-weight: 500; color: var(--mid); }
+.button, .vm-button { font-weight: 500; }
+.primary, .primary:hover, .vm-play, .vm-play:hover { background: var(--focus); border-color: var(--focus); color: var(--ink); font-weight: 700; }
+.secondary, .vm-button { background: none; border-color: var(--fibre); color: var(--ink); }
+.secondary:hover, .vm-button:hover, .ve .secondary[aria-pressed=true] { background: var(--soft); border-color: var(--fibre); }
+.course-mode-bar { --mode-ink: #fff !important; --mode-tint: var(--learned) !important; border: 0; padding-block: 8px 14px; }
+.course-mode-bar > span { font-size: 1.75rem; font-weight: 700; }
+.course-mode-bar nav { border: 0; background: var(--panel); }
+.course-mode-bar a { font-weight: 500; }
+.workspace, .visual-control, .vm { padding-top: 8px; }
+.lesson-nav a, .vm-nav a { background: none; border-color: transparent; color: var(--mid); font-size: .9375rem; }
+.lesson-nav a:hover, .vm-nav a:hover { background: var(--soft); border-color: transparent; color: var(--ink); }
+.lesson-nav a[aria-current], .vm-nav a[aria-current] { background: var(--panel); border-color: transparent; color: var(--ink); font-weight: 700; }
+.card { border: 0; }
+.prompt, .content-card, .simulation, .solve-card { padding: clamp(16px, 2.2vw, 28px); }
+.prompt > p { color: var(--ink); font-size: 1.0625rem; line-height: 1.75; }
+.formula, .mathline, .page-number, .mode-tag, .handoff, .preset:hover, .preset[aria-pressed=true], .segmented button:hover, .segmented button[aria-pressed=true] { background: var(--soft); border-color: transparent; color: var(--ink); }
+.pole-figure, .circuit { background: #fff; border-color: var(--line); }
+.pole-figure figcaption span { background: var(--soft); color: var(--ink); }
+.stability, .feedback.all-correct { background: #d7e9e0; color: #174d47; }
+textarea, select, input[type=text], input[type=number] { background: #fff; border-color: var(--fibre); }
+.small, .prompt .source, .field-label, .predictions legend, .answer-grid label, .feedback, .resource p, .index-list p, .strategy, .reveals { font-size: .9375rem; }
+.footer { border-top-color: var(--fibre); }
+.resource span { color: var(--mid); }
+
+/* 互動圖解：深色畫布留給圖，其他都平面化 */
+.visual-control { --vc-panel: #17403c; --vc-deep: #0f2b29; --vc-edge: #3f6762; --vc-muted: #bcd2cb; }
+.visual-control-card { border: 0; background: var(--vc-panel); }
+.visual-control-intro, .visual-control-time { background: var(--panel); color: var(--ink); }
+.visual-control-scenes button { background: none; border-color: var(--fibre); color: var(--ink); }
+.visual-control-scenes button[aria-pressed="true"], .visual-control-scenes button:hover:not(:disabled) { background: var(--learned); border-color: var(--learned); color: #fff; }
+.visual-control-decay { fill: #1c514b; }
+.visual-control-growth { fill: #3b3a36; }
+.visual-control-grid { stroke: #3f6762; }
+.visual-control-details summary:hover { background: none; color: inherit; }
+.vm-stage, .vm-detail { --vm-stage: #17403c; border: 0; }
+.vm-stage-head { background: none; border: 0; }
+.vm-panel, .vm-practice { border: 0; background: var(--panel); }
+.vm-button[aria-pressed="true"] { background: var(--learned); border-color: var(--learned); color: #fff; }
+.vm-intro h1, .visual-control-header h1, .ve-heading h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.ve { --ve-navy: #17403c; --ve-voltage: #17607a; --ve-current: #1f625b; padding-top: 8px; }
+.ve-heading { padding: 8px 0; border: 0; border-radius: 0; background: none; }
+.ve-heading nav a { border-color: var(--fibre); background: none; color: var(--ink); }
+.ve-heading nav a:hover { background: var(--soft); }
+.ve-lesson { border: 0; background: var(--panel); }
+.ve-setting, .ve-predict { background: var(--soft); border: 0; }
+.ve-readouts > div, .ve-readouts > div:nth-child(2), .ve-readouts > div:nth-child(3) { background: var(--soft); border: 0; }
+
+/* ── 自編題與詳解（control.html）── */
+.body > section, .body > aside, body > main > details { border: 0; background: var(--panel); }
+button.on { background: var(--learned); border-color: var(--learned); color: #fff; }
+#list button { border-bottom-color: var(--line); }
+#list button.on { background: #d3e3dc; color: var(--ink); font-weight: 700; }
+#list span, .num + div small { color: var(--mid); }
+#info, #tips { color: var(--ink); }
+.num { background: #d3e3dc; color: var(--ink); }
+.last .num { background: var(--learned); color: #fff; }
+.step b { color: var(--learned); }
+.pill { background: #cbdcd5; color: var(--ink); }
+#plot, #plot:not(:empty) { background: #fff; }
+pre { background: var(--soft); color: var(--ink); }
+body textarea { background-color: #fff; }
+aside + section textarea { background: repeating-linear-gradient(#fff 0 31px, #dfe9e4 31px 32px); }
+
+/* ── 逐步解題（practice.html）── */
+main > header { border-bottom: 0; }
+body > main > details[style] { padding: 12px 18px; border-radius: 14px; }
+.walk-tools .primary { background: var(--learned); border-color: var(--learned); color: #fff; } /* 全部展開會直接看到答案，不用橘色 */
+@media (max-width: 720px) { .layout nav a { background: none; } .walk-tools { background: var(--panel); } }
+.layout article, .layout form { border: 0; background: var(--panel); }
+.layout nav a { color: var(--mid); }
+.layout nav a:hover { background: var(--soft); text-decoration: none; }
+.layout nav a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 700; }
+.derivation pre, .equations { background: var(--soft); border-left: 0; border-radius: 10px; }
+.layout output { color: var(--learned); }
+.layout input { background: #fff; border-color: var(--fibre); }
+.layout button:not(.primary), .layout .button:not(.primary) { background: none; border-color: var(--fibre); color: var(--ink); }
+
+/* ── 老師題目索引（electronics）── */
+#top a, #top output, #top h2 span { color: var(--learned); }
+#top nav a, #top button { border-color: var(--fibre); background: none; color: var(--ink); border-radius: 999px; }
+#top nav a:hover, #top button[aria-pressed=true] { background: var(--learned); color: #fff; }
+#top p { color: var(--mid); }
+#top section { background: none; }
+#top article { border: 0; background: var(--panel); }
+#top label + label { border-top-color: var(--line); }
+#top label:hover { background: #fff; }
+#top input { accent-color: var(--learned); }
+#top b, #top label:not([data-a]) b { background: #d3e3dc; color: var(--ink); }
+#top label:not([data-a]) b { background: var(--soft); color: var(--mid); }
+#top .info { border-left: 0; padding: 14px 18px; border-radius: 14px; background: var(--soft); }
