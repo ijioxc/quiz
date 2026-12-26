@@ -6,7 +6,17 @@
     "title": "自動控制",
     "label": "複習階梯",
     "desc": "CH4、CH5，由淺入深，附提示與公式",
-    "total": 49
+    "total": 49,
+    "chapters": [
+      {
+        "label": "第 4 章",
+        "url": "final/ladder/#ac4"
+      },
+      {
+        "label": "第 5 章",
+        "url": "final/ladder/#ac5"
+      }
+    ]
   },
   {
     "url": "final/control.html",
@@ -50,7 +60,25 @@
     "title": "應用電子學",
     "label": "複習階梯",
     "desc": "CH5、6、7、14，由淺入深，附提示與公式",
-    "total": 68
+    "total": 68,
+    "chapters": [
+      {
+        "label": "第 5 章",
+        "url": "final/ladder/#el5"
+      },
+      {
+        "label": "第 6 章",
+        "url": "final/ladder/#el6"
+      },
+      {
+        "label": "第 7 章",
+        "url": "final/ladder/#el7"
+      },
+      {
+        "label": "第 14 章",
+        "url": "final/ladder/#el14"
+      }
+    ]
   },
   {
     "url": "final/practice.html#bjt",

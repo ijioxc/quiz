@@ -119,7 +119,7 @@ function home() {
 }
 
 /* ── 考試頁 ── */
-const mainButton = s => `<h2>${esc(s.title)}</h2><a class="button" href="${esc(link(s.main))}">${esc(s.main.label)}</a><span class="num">${scoreText(s)}</span><p class="about">${esc(s.main.desc)}</p>`;
+const mainButton = s => `<h2>${esc(s.title)}</h2><a class="button" href="${esc(link(s.main))}">${esc(s.main.label)}</a><span class="num">${scoreText(s)}</span><p class="about">${esc(s.main.desc)}</p>${s.main.chapters ? `<ul class="chapters" aria-label="${esc(s.title)}的章節">${s.main.chapters.map(c => `<li><a href="${esc(c.url)}">${esc(c.label)}</a></li>`).join('')}</ul>` : ''}`;
 const otherLinks = s => s.others.length ? `<h3>其他練習</h3><ul>${s.others.map(x => `<li><a href="${esc(link(x))}"><b>${esc(x.label)}</b><small>${esc(x.desc)}${x.total ? `，${x.total} 題` : ''}</small></a></li>`).join('')}</ul>` : '';
 
 function examPage(e, column) {
