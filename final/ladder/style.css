@@ -1,6 +1,6 @@
 /* 和刷題本首頁（portal.css）同一套顏色。--focus 只給「下一步要按的那一個」；--red 是同色系的深橘，用在圖上的重點和做錯的提示。 */
 :root{color-scheme:light;--bg:#dbe6e1;--ink:#12302e;--soft:#3a5f59;--line:#98b2aa;--panel:#f5f9f7;--tint:#c9d9d2;
---blue:#1f625b;--blueink:#1f625b;--red:#a84208;--focus:#ff8b3d;--note:#f5f9f7;--noteink:#12302e;--noteline:#98b2aa}
+--blue:#1f625b;--blueink:#1f625b;--red:#a84208;--focus:#ff8b3d;--note:#f5f9f7;--noteink:#12302e;--noteline:#98b2aa;--block:#0c1817}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -45,7 +45,28 @@ section.s{padding:0 0 26px}section.s+section.s{border-top:1px solid var(--line);
 .hint{padding:8px 0;border-bottom:1px dashed var(--line)}
 .see{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px 12px}.see dt{font-weight:700}.see dd{margin:0}.see .bad{color:var(--red)}
 .path{display:flex;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0}.path li{background:var(--tint);border-radius:10px;padding:3px 12px;margin-right:22px;position:relative}.path li:not(:last-child)::after{content:"→";position:absolute;right:-19px;color:var(--soft)}
-.steps{list-style:none;padding:0}.steps li{padding:10px 0 12px;border-bottom:1px solid var(--line)}.steps b{display:block;font-size:15px;color:var(--soft);font-weight:500}.steps .f{font-size:19px;line-height:2;overflow-x:auto}.steps p{font-size:15px}
+/* 算式方塊：打開前後都是黑色長方形 */
+.eqs{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.eqs li{background:var(--block);color:#fff;border-radius:12px;overflow:hidden}
+.eqs button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}.eqs button:disabled{cursor:default}
+.eqs button:focus-visible{outline-color:var(--focus);outline-offset:-4px}
+.eqs button>i{font-style:normal;font-weight:700;min-width:1.2em}.eqs button>b{flex:1;font-weight:500}.eqs em{font-style:normal;font-size:14px;padding:4px 14px;border-radius:999px}
+.eqs li:not(.open):not(.next) button{color:#a9bdb9}.eqs li:not(.open):not(.next) em{visibility:hidden}.eqs .next em{background:var(--focus);color:var(--ink);font-weight:700}.eqs .open em{color:#c9d9d2}
+.eqs .in{padding:0 16px 16px calc(28px + 1.2em)}.eqs .f{font-size:21px;line-height:2;overflow-x:auto}.eqs p{font-size:15px;color:#d5e2dd;margin-top:4px}
+.back{background:var(--panel);border-radius:14px;padding:14px 20px;margin:0 0 16px}.back h3{font-size:16px}
+/* 生活案例 */
+.real{background:var(--panel);border-radius:18px;padding:18px 22px 20px;margin:14px 0 20px}.real h2{font-size:20px}.real>p{max-width:40em;margin-top:2px}
+.ex-h{font-size:17px;margin-bottom:2px}
+.ic{width:52px;height:52px;display:block;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ic .f{fill:currentColor}
+.scene{max-width:620px;margin-top:16px;display:flex;flex-direction:column}.flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.15fr) 34px minmax(0,1fr);align-items:center}
+.nd{text-align:center;line-height:1.35}.nd b{display:block;font-size:15px}.nd>span{font-size:13px;color:var(--soft)}.nd .mx{white-space:normal}.nd.mid{border:1.5px solid var(--blueink);border-radius:14px;padding:12px 8px}
+.ar{height:2px;background:var(--ink);position:relative;margin:0 4px}.ar::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.ex{display:flex;flex-direction:column;align-items:center}.x .ic{width:40px;height:40px}
+.dn{font-style:normal;font-size:13px;color:var(--soft);height:34px;display:flex;align-items:center;position:relative}.dn::before{content:"";position:absolute;left:50%;top:4px;bottom:9px;width:2px;margin-left:-1px;background:var(--ink)}.dn::after{content:"";position:absolute;left:50%;margin-left:-6px;bottom:2px;border:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0}.pw .dn{width:0;white-space:nowrap;text-indent:14px}
+/* 回授：畫在下面，從輸出接回輸入 */
+.fb{flex-direction:column-reverse}.fb .ex{flex-direction:row;justify-content:center;gap:12px;margin:14px 14% 0;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;padding:4px 10px 10px;position:relative}.fb .ex::before{content:"";position:absolute;left:-7px;top:-8px;border:6px solid transparent;border-bottom:9px solid var(--ink);border-top:0}.fb .dn{height:auto}.fb .dn::before,.fb .dn::after{display:none}
+@media(min-width:821px){.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr;column-gap:36px}.real .scene{grid-column:2;grid-row:1/3;margin-top:0;width:100%;justify-self:end}}
+@media(max-width:640px){.real{padding:16px}.eqs .in{padding:0 14px 14px}.eqs .f{font-size:19px}.eqs .f .mx{white-space:normal}.nd b{font-size:14px}.flow{grid-template-columns:minmax(0,1fr) 26px minmax(0,1.15fr) 26px minmax(0,1fr)}}
+.cw{max-width:46em;margin:2px 0 12px}.rl{display:block;font-size:14px;color:var(--soft)}
 .ans .mx{white-space:normal}.ans{font-size:18px;font-weight:700;background:var(--blue);color:#fff;padding:12px 20px;border-radius:14px;margin:14px 0}
 .fig{margin:18px 0 4px}.fig h3{font-size:16px}.plots{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}.plots svg{width:100%;height:230px;display:block}
 .fig .cap,.fig .read{font-size:15px}.read{font-weight:700;min-height:1.65em}.fig label{display:flex;gap:12px;align-items:center;font-size:15px}.fig input{flex:1;height:44px;accent-color:var(--blue)}
@@ -67,7 +88,7 @@ svg text{font:13px "Chiron GoRound TC",sans-serif;fill:var(--ink)}
 @media(max-width:820px){.block{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;padding:10px 16px}.work,.q aside{grid-column:1;grid-row:auto}.nr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.stairs{grid-template-columns:minmax(0,1fr)}.stairs a{height:auto;border:0;border-top:1px solid var(--line);margin-left:calc((var(--n) - 1 - var(--i))*5%);gap:3px;padding:9px 12px;order:calc(var(--n) - 1 - var(--i))}.stairs span{display:none}.dots{margin-top:4px}
 .plots{grid-template-columns:minmax(0,1fr)}nav{gap:14px;font-size:15px}.see{grid-template-columns:minmax(0,1fr);gap:0}.see dd{margin-bottom:10px}.bar button{font-size:14px}.rt td{min-width:46px;padding:5px;font-size:17px}}
-@media(prefers-reduced-motion:no-preference){.hint,.steps li,section.s{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:no-preference){.hint,.eqs .in,section.s{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 
 /* 總覽 */
 .hub{padding-bottom:26px}.sub{padding:6px max(4vw,16px) 40px}.sub>div{max-width:1240px;margin:auto}
