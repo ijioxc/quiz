@@ -1495,7 +1495,7 @@ const nextOf=c=>c.Q.find(q=>!st(q.id));
 const stairs=c=>`<div class="stairs" style="--n:${c.BLOCKS.length}">${c.BLOCKS.map((b,i)=>`<a href="#${(c.Q.find(q=>q.b===i&&!st(q.id))||c.Q.find(q=>q.b===i)).id}" style="--i:${i}"><b>${esc(b.life)}</b><span>${esc(b.n)}</span><div class="dots">${c.Q.filter(q=>q.b===i).map(q=>`<i class="${st(q.id)}"></i>`).join('')}</div></a>`).join('')}</div>`;
 const done=l=>l.filter(q=>st(q.id)==='ok').length;
 function home(){const last=ALL.find(q=>q.id===S._last?.id),nx=(last&&nextOf(last.c))||ALL.find(q=>!st(q.id))||ALL[0],subj=[...new Set(SUBJECTS.map(c=>c.subj))];
- app.innerHTML=`<div class="hero hub"><div><h1>期末複習階梯</h1><p>每一題都從一個生活中的東西開始：先看它要解決什麼問題，再學怎麼算。點任何一級就能開始。</p><div class="row"><a class="btn" href="#${nx.id}">${last?'繼續：':'從這裡開始：'}${esc(nx.c.ch+' '+nx.t)}</a><span>已會 ${done(ALL)} / ${ALL.length} 題</span></div></div></div>
+ app.innerHTML=`<div class="hero hub"><div><h1>期末複習階梯</h1><p>每一題都從一個生活中的東西開始：先看它要解決什麼問題，再學怎麼算。不用照順序，點任何一章、任何一級都能直接開始。</p><div class="row"><a class="btn" href="#${nx.id}">${last?'繼續：':'從這裡開始：'}${esc(nx.c.ch+' '+nx.t)}</a><span>已會 ${done(ALL)} / ${ALL.length} 題</span></div></div></div>
  ${subj.map((s,k)=>`<div class="sub ${k%2?'alt':''}"><div><h2>${esc(s)}</h2>${SUBJECTS.filter(c=>c.subj===s).map(c=>`<section class="chap"><div class="chh"><h3><a href="#${c.id}">${esc(c.ch)}　${esc(c.name)}</a></h3><span>已會 ${done(c.Q)} / ${c.Q.length}</span><a class="all" href="#${c.id}">看全部題目</a></div><p class="cw">${esc(c.why)}</p>${stairs(c)}</section>`).join('')}</div></div>`).join('')}`}
 function chapter(c){const nx=nextOf(c);
  app.innerHTML=`<div class="hero"><div><p style="margin:0 0 4px">${esc(c.subj)}　${esc(c.ch)}　${esc(c.name)}</p><h1>${esc(c.h1)}</h1><p>${esc(c.why)}</p><div class="row"><a class="btn" href="#${(nx||c.Q[0]).id}">${done(c.Q)?'繼續：':'從這裡開始：'}${esc((nx||c.Q[0]).t)}</a><span>已會 ${done(c.Q)} / ${c.Q.length} 題</span></div>${stairs(c)}</div></div>
@@ -1527,7 +1527,7 @@ function question(q){const{BLOCKS,CHEAT,Q}=q.c;S._last={id:q.id,t:0};local();con
  <section class="s" id="s1" hidden><h2>怎麼看這題</h2><dl class="see"><dt>看到什麼</dt><dd>${T(q.see.sig)}</dd><dt>要得到什麼</dt><dd>${T(q.see.aim)}</dd><dt>走哪條路</dt><dd><ol class="path">${q.see.path.map(p=>`<li>${T(p)}</li>`).join('')}</ol></dd><dt class="bad">容易錯</dt><dd>${T(q.see.trap)}</dd></dl><div class="row" style="margin-top:14px"><button class="btn main" id="g2">照這條路算一次</button></div></section>
  <section class="s" id="s2" hidden><h2>示範計算</h2><p>一塊是一條式子。先猜下一塊是什麼，再打開。</p><div id="st"></div><div id="fin" hidden><p class="ans">${T(q.ans)}</p><div class="back"><h3>回到${esc(q.real.t)}</h3><p>${T(q.real.back)}</p></div><button class="btn main" id="g3">換數字，自己做一次</button></div>${q.routh?'<div class="fig" id="rt"></div>':''}${q.viz?vizHTML(q.viz):''}</section>
  <section class="s" id="s3" hidden><h2>換數字再做一次</h2><div id="va"></div></section>
- <div class="foot">${pv?`<a class="btn" href="#${pv.id}">上一題</a>`:'<span></span>'}<button class="btn" id="mk"></button>${nx?`<a class="btn" href="#${nx.id}">下一題</a>`:`<a class="btn" href="#notes-${q.c.id}">看考場筆記</a>`}</div></div>
+ <div class="foot">${pv?`<a class="btn" href="#${pv.id}">上一題</a>`:'<span></span>'}<button class="btn" id="mk"></button>${nx?`<a class="btn" href="#${nx.id}">下一題</a>`:nextCh(q.c)?`<a class="btn" href="#${nextCh(q.c).id}">下一章：${esc(nextCh(q.c).subj+nextCh(q.c).ch)}</a>`:`<a class="btn" href="#notes-${q.c.id}">看考場筆記</a>`}</div></div>
 </div></div>`;
  $('#cs').open=matchMedia('(min-width:821px)').matches;
  const bar=()=>$$('.bar button').forEach((x,k)=>{x.className=k===stage?'cur':$('#s'+k).hidden?'':'got'});
@@ -1551,8 +1551,11 @@ function question(q){const{BLOCKS,CHEAT,Q}=q.c;S._last={id:q.id,t:0};local();con
   $('#vs').onclick=show;$('#vn').onclick=()=>{variant();$('#s3').scrollIntoView({block:'start'})}}
  bar()}
 
-function route(){const h=location.hash.slice(1)||'home',q=ALL.find(x=>x.id===h),c=SUBJECTS.find(x=>x.id===h);onsize=null;
- $$('nav a').forEach(a=>a.className=a.hash==='#'+h.split('-')[0]&&!q||(a.hash==='#home'&&(q||c))?'on':'');
+/* 章節切換：每一章、每一題的上方都有，不用照順序 */
+$('#chs').innerHTML=[...new Set(SUBJECTS.map(c=>c.subj))].map(s=>`<div><b>${esc(s)}</b>${SUBJECTS.filter(c=>c.subj===s).map(c=>`<a href="#${c.id}" title="${esc(c.name)}">${esc(c.ch)}</a>`).join('')}</div>`).join('');
+const nextCh=c=>SUBJECTS[SUBJECTS.indexOf(c)+1];
+function route(){const h=location.hash.slice(1)||'home',q=ALL.find(x=>x.id===h),c=SUBJECTS.find(x=>x.id===h);onsize=null;const at=q?q.c:c;$('#chs').hidden=!at;$$('#chs a').forEach(a=>{const on=at&&a.hash==='#'+at.id;a.className=on?'on':'';on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ $$('header nav a').forEach(a=>a.className=a.hash==='#'+h.split('-')[0]&&!q||(a.hash==='#home'&&(q||c))?'on':'');
  if(q)question(q);else if(c)chapter(c);else if(h.startsWith('notes'))notes(h.slice(6));else if(h==='review')review();else home();count()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const ro=new ResizeObserver(()=>onsize?.());ro.observe(app);

@@ -56,6 +56,9 @@ a.dot.latest:hover span { background: #ffa264; }
 .subject .button { margin-top: 12px; }
 .subject .num { margin-left: 12px; }
 .subject .about { margin-top: 10px; color: var(--mid); font-size: .9375rem; }
+.chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chapters a { display: block; padding: 9px 16px; border-radius: 999px; background: #c9d9d2; font-size: .9375rem; font-weight: 500; text-decoration: none; }
+.chapters a:hover { background: var(--panel); }
 .heads { margin-top: 24px; }
 .map { display: block; width: 100%; margin-top: 20px; }
 .map text { font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: round; }
